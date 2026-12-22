@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">OffHours</string>
+    <string name="shortcut_voice_short">Voice add</string>
+    <string name="shortcut_voice_long">Add task by voice</string>
+    <string name="shortcut_today_short">Today</string>
+    <string name="shortcut_today_long">Open today\'s timeline</string>
+    <string name="shortcut_assistant_short">Assistant</string>
+    <string name="shortcut_assistant_long">Open AI assistant</string>
+    <string name="tile_voice_label">OffHours Voice</string>
+</resources>

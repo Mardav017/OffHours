@@ -1,0 +1,6 @@
+{
+  "name": "OffHours",
+  "description": "IST-aware personal task and daily schedule planner with protected work hours, Firebase sync, Gemini AI assistant, voice quick-add, and home screen widget.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

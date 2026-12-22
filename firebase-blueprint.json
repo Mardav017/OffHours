@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A user-owned personal or work task scheduled in IST outside or inside protected work hours.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short task title (1-200 chars)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes (0-2000 chars)."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Estimated duration in minutes (5-480)."
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority level where 1 is High, 2 is Medium, and 3 is Low."
+        },
+        "deadline": {
+          "type": "integer",
+          "description": "Optional deadline epoch milliseconds."
+        },
+        "preferredTime": {
+          "type": "string",
+          "description": "Optional preferred IST start time in HH:mm format."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["personal", "work"],
+          "description": "Task separation bucket."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "scheduled", "done", "missed"],
+          "description": "Lifecycle status of the task."
+        },
+        "scheduledStart": {
+          "type": "integer",
+          "description": "Optional scheduled start epoch milliseconds."
+        },
+        "scheduledEnd": {
+          "type": "integer",
+          "description": "Optional scheduled end epoch milliseconds."
+        },
+        "originalDate": {
+          "type": "string",
+          "description": "Original IST date in YYYY-MM-DD format."
+        },
+        "carryOverCount": {
+          "type": "integer",
+          "description": "Number of times this task has rolled over."
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "Whether the scheduled slot is pinned and non-flexible."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp() on every write."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "notes",
+        "durationMinutes",
+        "priority",
+        "type",
+        "status",
+        "originalDate",
+        "carryOverCount",
+        "locked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScheduleSettings": {
+      "title": "ScheduleSettings",
+      "description": "Per-user work hours, reminder, theme, and assistant preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "workStart": {
+          "type": "string",
+          "description": "Protected work window start in HH:mm IST format."
+        },
+        "workEnd": {
+          "type": "string",
+          "description": "Protected work window end in HH:mm IST format."
+        },
+        "workDays": {
+          "type": "array",
+          "description": "ISO weekday integers (1=Mon..7=Sun) when work hours apply."
+        },
+        "bufferMinutes": {
+          "type": "integer",
+          "description": "Buffer minutes inserted between tasks (0-60)."
+        },
+        "notificationLeadMinutes": {
+          "type": "integer",
+          "description": "Minutes before a task starts to trigger a reminder (0-60)."
+        },
+        "autoApplyAssistantActions": {
+          "type": "boolean",
+          "description": "Whether assistant-proposed actions execute without confirmation."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["system", "light", "dark"],
+          "description": "Preferred application theme mode."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp() on every write."
+        }
+      },
+      "required": [
+        "userId",
+        "workStart",
+        "workEnd",
+        "workDays",
+        "bufferMinutes",
+        "notificationLeadMinutes",
+        "autoApplyAssistantActions",
+        "themeMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Private tasks owned exclusively by userId."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/ScheduleSettings" },
+      "description": "Private user preferences document (preferences)."
+    }
+  }
+}
