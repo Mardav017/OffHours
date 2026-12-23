@@ -1,0 +1,340 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="100%" role="img" aria-label="OffHours Core Screens: AuthScreen, TodayScreen, TasksScreen, and AssistantScreen">
+  <defs>
+    <style>
+      .sans { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      @keyframes nowBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes dotBounce {
+        0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+        40% { transform: translateY(-3px); opacity: 1; }
+      }
+      @keyframes swipeHint {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(8px); }
+      }
+      .now-blink { animation: nowBlink 2s ease-in-out infinite; }
+      .b1 { animation: dotBounce 1.4s infinite 0s; }
+      .b2 { animation: dotBounce 1.4s infinite 0.18s; }
+      .b3 { animation: dotBounce 1.4s infinite 0.36s; }
+      .swipe-hint { animation: swipeHint 3.2s ease-in-out infinite; }
+    </style>
+    <filter id="cardShadow" x="-8%" y="-6%" width="116%" height="114%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.16" />
+    </filter>
+    <clipPath id="p1"><rect x="28" y="34" width="256" height="492" rx="34" /></clipPath>
+    <clipPath id="p2"><rect x="324" y="34" width="256" height="492" rx="34" /></clipPath>
+    <clipPath id="p3"><rect x="620" y="34" width="256" height="492" rx="34" /></clipPath>
+    <clipPath id="p4"><rect x="916" y="34" width="256" height="492" rx="34" /></clipPath>
+  </defs>
+
+  <rect width="1200" height="570" rx="24" fill="#ECEEF2" />
+  <rect x="0.75" y="0.75" width="1198.5" height="568.5" rx="23.5" fill="none" stroke="#D5D9E1" />
+
+  <!-- PHONE 1: AuthScreen (Dark) -->
+  <g filter="url(#cardShadow)">
+    <rect x="22" y="28" width="268" height="504" rx="38" fill="#1D1F24" />
+  </g>
+  <g clip-path="url(#p1)">
+    <rect x="28" y="34" width="256" height="492" fill="#121316" />
+    <!-- Subtle wave lines -->
+    <g fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1">
+      <path d="M10,160 C90,115 170,185 300,120" />
+      <path d="M10,182 C95,137 175,207 300,142" />
+      <path d="M10,204 C100,159 180,229 300,164" />
+    </g>
+    <!-- Notch pill -->
+    <rect x="122" y="44" width="68" height="16" rx="8" fill="#07080A" />
+    <!-- IST Pill -->
+    <rect x="96" y="80" width="120" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.14" />
+    <circle cx="110" cy="91" r="3" fill="#57C28D" class="now-blink" />
+    <text x="119" y="94.5" class="mono" font-size="8.5" fill="#F4F4F6">IST · UTC+05:30</text>
+    <!-- Logo box -->
+    <rect x="126" y="128" width="60" height="60" rx="18" fill="#1A1C21" stroke="#FFFFFF" stroke-opacity="0.14" />
+    <path d="M161,143 A16,16 0 1,0 170,171 A12.5,12.5 0 1,1 161,143 Z" fill="#F4F4F6" />
+    <rect x="148" y="175" width="16" height="2.8" rx="1.4" fill="#57C28D" />
+    <text x="156" y="216" text-anchor="middle" class="sans" font-size="22" font-weight="700" fill="#F6F6F7">OffHours</text>
+    <text x="156" y="236" text-anchor="middle" class="sans" font-size="10.5" fill="#9EA5B3">Protect your work hours.</text>
+    <text x="156" y="250" text-anchor="middle" class="sans" font-size="10.5" fill="#9EA5B3">Reclaim the rest of your day.</text>
+    <!-- Feature rows -->
+    <g transform="translate(46, 274)">
+      <rect width="220" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.08" />
+      <circle cx="24" cy="22" r="11" fill="#FFFFFF" fill-opacity="0.1" />
+      <text x="24" y="25.5" text-anchor="middle" class="sans" font-size="10" fill="#F4F4F6">⛨</text>
+      <text x="44" y="19" class="sans" font-size="10" font-weight="600" fill="#F4F4F6">Work hours stay protected</text>
+      <text x="44" y="32" class="mono" font-size="8" fill="#8C929F">Mon–Fri 09:30–19:30 IST</text>
+    </g>
+    <g transform="translate(46, 326)">
+      <rect width="220" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.08" />
+      <circle cx="24" cy="22" r="11" fill="#FFFFFF" fill-opacity="0.1" />
+      <text x="24" y="25.5" text-anchor="middle" class="sans" font-size="10" fill="#F4F4F6">↻</text>
+      <text x="44" y="19" class="sans" font-size="10" font-weight="600" fill="#F4F4F6">Smart carry-over engine</text>
+      <text x="44" y="32" class="sans" font-size="8.5" fill="#8C929F">Missed tasks roll forward</text>
+    </g>
+    <g transform="translate(46, 378)">
+      <rect width="220" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.08" />
+      <circle cx="24" cy="22" r="11" fill="#FFFFFF" fill-opacity="0.1" />
+      <text x="24" y="25.5" text-anchor="middle" class="sans" font-size="10" fill="#F4F4F6">✦</text>
+      <text x="44" y="19" class="sans" font-size="10" font-weight="600" fill="#F4F4F6">Voice &amp; AI scheduling</text>
+      <text x="44" y="32" class="sans" font-size="8.5" fill="#8C929F">Confirm cards before applying</text>
+    </g>
+    <!-- Sign in button -->
+    <rect x="46" y="454" width="220" height="40" rx="20" fill="#F6F6F7" />
+    <text x="156" y="478" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#121316">Sign in with Google</text>
+    <text x="156" y="508" text-anchor="middle" class="sans" font-size="7.8" fill="#7D8494">Private sync via Credential Manager</text>
+  </g>
+  <text x="156" y="553" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#121316">AuthScreen · Dark</text>
+
+  <!-- PHONE 2: TodayScreen (Light) -->
+  <g filter="url(#cardShadow)">
+    <rect x="318" y="28" width="268" height="504" rx="38" fill="#1D1F24" />
+  </g>
+  <g clip-path="url(#p2)">
+    <rect x="324" y="34" width="256" height="492" fill="#F7F7F8" />
+    <rect x="418" y="44" width="68" height="16" rx="8" fill="#121316" />
+    <!-- Header -->
+    <text x="342" y="80" class="mono" font-size="8.2" fill="#5D626E">December 21, 2026 · IST</text>
+    <text x="342" y="103" class="sans" font-size="22" font-weight="700" fill="#121316">Today</text>
+    <circle cx="526" cy="92" r="13" fill="#EEEEF1" />
+    <text x="526" y="96" text-anchor="middle" class="sans" font-size="11" fill="#121316">↻</text>
+    <circle cx="556" cy="92" r="14" fill="#121316" />
+    <text x="556" y="96" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFFFFF">M</text>
+    <!-- 7-day strip -->
+    <g transform="translate(340, 118)" class="sans" font-size="8">
+      <rect x="0" y="0" width="32" height="44" rx="16" fill="#121316" />
+      <text x="16" y="16" text-anchor="middle" fill="#A6ACB8">Mon</text>
+      <text x="16" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">21</text>
+      <circle cx="16" cy="37" r="1.8" fill="#FFFFFF" />
+      <g fill="#5D626E">
+        <text x="52" y="16" text-anchor="middle">Tue</text><text x="52" y="30" text-anchor="middle" font-size="10.5" fill="#121316">22</text>
+        <text x="84" y="16" text-anchor="middle">Wed</text><text x="84" y="30" text-anchor="middle" font-size="10.5" fill="#121316">23</text>
+        <text x="116" y="16" text-anchor="middle">Thu</text><text x="116" y="30" text-anchor="middle" font-size="10.5" fill="#121316">24</text>
+        <text x="148" y="16" text-anchor="middle">Fri</text><text x="148" y="30" text-anchor="middle" font-size="10.5" fill="#121316">25</text>
+        <text x="180" y="16" text-anchor="middle">Sat</text><text x="180" y="30" text-anchor="middle" font-size="10.5" fill="#121316">26</text>
+        <text x="210" y="16" text-anchor="middle">Sun</text><text x="210" y="30" text-anchor="middle" font-size="10.5" fill="#121316">27</text>
+      </g>
+    </g>
+    <!-- Dark Wave Summary Bento -->
+    <g transform="translate(340, 174)">
+      <rect width="224" height="58" rx="18" fill="#141518" />
+      <path d="M0,44 C60,26 140,56 224,22" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.2" />
+      <text x="38" y="29" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#F6F6F7">3</text>
+      <text x="38" y="44" text-anchor="middle" class="mono" font-size="7.5" fill="#A6ACB8">Left today</text>
+      <line x1="76" y1="15" x2="76" y2="44" stroke="#FFFFFF" stroke-opacity="0.15" />
+      <text x="112" y="29" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#F6F6F7">1</text>
+      <text x="112" y="44" text-anchor="middle" class="mono" font-size="7.5" fill="#A6ACB8">Completed</text>
+      <line x1="148" y1="15" x2="148" y2="44" stroke="#FFFFFF" stroke-opacity="0.15" />
+      <text x="186" y="29" text-anchor="middle" class="sans" font-size="14.5" font-weight="700" fill="#F6F6F7">2h 40m</text>
+      <text x="186" y="44" text-anchor="middle" class="mono" font-size="7.5" fill="#A6ACB8">Free time</text>
+    </g>
+    <!-- Lower sweeping sheet -->
+    <rect x="324" y="246" width="256" height="232" rx="26" fill="#FFFFFF" />
+    <!-- Timeline rail -->
+    <line x1="345" y1="266" x2="345" y2="462" stroke="#ECEDF0" stroke-width="1.5" />
+    <!-- NOW marker -->
+    <circle cx="345" cy="268" r="4" fill="#C9443A" class="now-blink" />
+    <rect x="358" y="260" width="84" height="16" rx="8" fill="#C9443A" fill-opacity="0.12" />
+    <text x="400" y="271" text-anchor="middle" class="mono" font-size="7.5" font-weight="600" fill="#C9443A">NOW · 11:45 AM</text>
+    <line x1="448" y1="268" x2="562" y2="268" stroke="#C9443A" stroke-opacity="0.3" stroke-width="1" />
+    <!-- Work Block -->
+    <rect x="341" y="295" width="8" height="8" rx="2" fill="#D5D9E1" />
+    <rect x="358" y="284" width="206" height="44" rx="13" fill="#ECEEF2" stroke="#D5D9E1" />
+    <text x="372" y="303" class="sans" font-size="10.5" font-weight="600" fill="#121316">Work Hours</text>
+    <text x="372" y="317" class="mono" font-size="7.5" fill="#5D626E">Protected · 9:30 AM–7:30 PM</text>
+    <text x="546" y="310" class="sans" font-size="10" fill="#8C929F">🔒</text>
+    <!-- Focal inverted card -->
+    <circle cx="345" cy="358" r="4.5" fill="#121316" />
+    <g transform="translate(358, 338)">
+      <rect width="206" height="60" rx="16" fill="#141518" />
+      <path d="M0,48 C65,30 140,58 206,20" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" />
+      <circle cx="15" cy="17" r="3" fill="#E6B34C" />
+      <text x="23" y="20" class="mono" font-size="7.5" fill="#A6ACB8">7:30 PM – 8:30 PM</text>
+      <text x="12" y="36" class="sans" font-size="11.5" font-weight="700" fill="#F6F6F7">Visit my friend</text>
+      <rect x="12" y="42" width="26" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.16" />
+      <text x="25" y="51" text-anchor="middle" class="mono" font-size="7" fill="#F4F4F6">1h</text>
+      <rect x="42" y="42" width="44" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.16" />
+      <text x="64" y="51" text-anchor="middle" class="mono" font-size="7" fill="#F4F4F6">Personal</text>
+      <circle cx="184" cy="30" r="9.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.5" />
+    </g>
+    <!-- Regular task card -->
+    <circle cx="345" cy="426" r="4.5" fill="#FFFFFF" stroke="#E0E2E7" stroke-width="1.5" />
+    <g transform="translate(358, 407)">
+      <rect width="206" height="48" rx="13" fill="#F7F7F8" stroke="#ECEDF0" />
+      <circle cx="14" cy="14" r="2.8" fill="#B87D14" />
+      <text x="22" y="17" class="mono" font-size="7.3" fill="#5D626E">8:40 PM – 9:00 PM</text>
+      <text x="11" y="32" class="sans" font-size="10.5" font-weight="600" fill="#121316">Buy bread</text>
+      <rect x="74" y="23" width="52" height="12" rx="6" fill="#A16207" fill-opacity="0.15" />
+      <text x="100" y="31.5" text-anchor="middle" class="mono" font-size="6.8" fill="#A16207">Carried (1)</text>
+      <circle cx="184" cy="24" r="9" fill="none" stroke="#D5D9E1" stroke-width="1.5" />
+    </g>
+    <!-- Bottom nav bar with center + FAB -->
+    <rect x="324" y="476" width="256" height="50" fill="#FFFFFF" stroke="#ECEDF0" />
+    <text x="352" y="502" text-anchor="middle" class="sans" font-size="8" font-weight="700" fill="#121316">Today</text>
+    <circle cx="352" cy="510" r="2" fill="#121316" />
+    <text x="398" y="502" text-anchor="middle" class="sans" font-size="8" fill="#8C929F">Tasks</text>
+    <circle cx="452" cy="488" r="21" fill="#EEEEF1" />
+    <circle cx="452" cy="488" r="17" fill="#121316" />
+    <text x="452" y="494" text-anchor="middle" class="sans" font-size="19" font-weight="500" fill="#FFFFFF">+</text>
+    <text x="506" y="502" text-anchor="middle" class="sans" font-size="8" fill="#8C929F">AI</text>
+    <text x="550" y="502" text-anchor="middle" class="sans" font-size="8" fill="#8C929F">Settings</text>
+  </g>
+  <text x="452" y="553" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#121316">TodayScreen · Light</text>
+
+  <!-- PHONE 3: TasksScreen (Light + Wave Header + Swipe) -->
+  <g filter="url(#cardShadow)">
+    <rect x="614" y="28" width="268" height="504" rx="38" fill="#1D1F24" />
+  </g>
+  <g clip-path="url(#p3)">
+    <rect x="620" y="34" width="256" height="492" fill="#F7F7F8" />
+    <!-- Dark header band -->
+    <rect x="620" y="34" width="256" height="140" rx="22" fill="#141518" />
+    <path d="M620,126 C695,92 785,152 876,94" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <rect x="714" y="44" width="68" height="16" rx="8" fill="#07080A" />
+    <text x="638" y="84" class="mono" font-size="8.2" fill="#A6ACB8">12 total tasks</text>
+    <text x="638" y="106" class="sans" font-size="21" font-weight="700" fill="#F6F6F7">All Tasks</text>
+    <rect x="772" y="85" width="88" height="24" rx="10" fill="#FFFFFF" fill-opacity="0.14" />
+    <text x="816" y="100" text-anchor="middle" class="mono" font-size="7.5" fill="#F4F4F6">⇅ Deadline</text>
+    <!-- Search bar -->
+    <rect x="636" y="122" width="224" height="36" rx="14" fill="#FFFFFF" />
+    <text x="654" y="144" class="sans" font-size="9.5" fill="#8C929F">🔍  Search tasks or notes…</text>
+    <!-- Filter pills -->
+    <g transform="translate(636, 186)" class="sans" font-size="8" font-weight="600">
+      <rect x="0" y="0" width="34" height="22" rx="11" fill="#121316" />
+      <text x="17" y="14" text-anchor="middle" fill="#FFFFFF">All</text>
+      <rect x="40" y="0" width="58" height="22" rx="11" fill="#FFFFFF" stroke="#ECEDF0" />
+      <text x="69" y="14" text-anchor="middle" fill="#5D626E">Scheduled</text>
+      <rect x="104" y="0" width="48" height="22" rx="11" fill="#FFFFFF" stroke="#ECEDF0" />
+      <text x="128" y="14" text-anchor="middle" fill="#5D626E">Pending</text>
+      <rect x="158" y="0" width="38" height="22" rx="11" fill="#FFFFFF" stroke="#ECEDF0" />
+      <text x="177" y="14" text-anchor="middle" fill="#5D626E">Done</text>
+      <rect x="0" y="28" width="34" height="20" rx="10" fill="#121316" />
+      <text x="17" y="41" text-anchor="middle" fill="#FFFFFF">All</text>
+      <rect x="40" y="28" width="52" height="20" rx="10" fill="#FFFFFF" stroke="#ECEDF0" />
+      <text x="66" y="41" text-anchor="middle" fill="#5D626E">Personal</text>
+      <rect x="98" y="28" width="38" height="20" rx="10" fill="#FFFFFF" stroke="#ECEDF0" />
+      <text x="117" y="41" text-anchor="middle" fill="#5D626E">Work</text>
+    </g>
+    <!-- Animated swipe complete card -->
+    <g transform="translate(636, 250)">
+      <rect width="224" height="58" rx="14" fill="#247A53" />
+      <text x="14" y="33" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">✓</text>
+      <g class="swipe-hint">
+        <rect x="28" width="196" height="58" rx="14" fill="#FFFFFF" stroke="#ECEDF0" />
+        <circle cx="42" cy="17" r="3" fill="#B87D14" />
+        <text x="50" y="20" class="mono" font-size="7.3" fill="#5D626E">Today · 7:30 PM 🔒</text>
+        <text x="39" y="35" class="sans" font-size="10.8" font-weight="600" fill="#121316">Visit my friend</text>
+        <rect x="39" y="41" width="24" height="12" rx="6" fill="#EEEEF1" />
+        <text x="51" y="49.5" text-anchor="middle" class="mono" font-size="6.8" fill="#5D626E">1h</text>
+        <rect x="67" y="41" width="42" height="12" rx="6" fill="#EEEEF1" />
+        <text x="88" y="49.5" text-anchor="middle" class="mono" font-size="6.8" fill="#5D626E">Personal</text>
+      </g>
+    </g>
+    <!-- Card 2 -->
+    <g transform="translate(636, 318)">
+      <rect width="224" height="58" rx="14" fill="#FFFFFF" stroke="#ECEDF0" />
+      <circle cx="14" cy="17" r="3" fill="#C9443A" />
+      <text x="22" y="20" class="mono" font-size="7.3" fill="#5D626E">Today · 10:00 AM</text>
+      <text x="11" y="35" class="sans" font-size="10.8" font-weight="600" fill="#121316">Quarterly slides</text>
+      <rect x="11" y="41" width="26" height="12" rx="6" fill="#EEEEF1" />
+      <text x="24" y="49.5" text-anchor="middle" class="mono" font-size="6.8" fill="#5D626E">90m</text>
+      <rect x="41" y="41" width="32" height="12" rx="6" fill="#EEEEF1" />
+      <text x="57" y="49.5" text-anchor="middle" class="mono" font-size="6.8" fill="#5D626E">Work</text>
+      <circle cx="204" cy="29" r="9" fill="none" stroke="#D5D9E1" stroke-width="1.5" />
+    </g>
+    <!-- Card 3 (Done) -->
+    <g transform="translate(636, 386)">
+      <rect width="224" height="54" rx="14" fill="#FFFFFF" stroke="#ECEDF0" />
+      <circle cx="14" cy="16" r="3" fill="#667085" />
+      <text x="22" y="19" class="mono" font-size="7.3" fill="#8C929F">Today · 7:15 AM</text>
+      <text x="11" y="35" class="sans" font-size="10.8" fill="#8C929F" text-decoration="line-through">Morning walk</text>
+      <circle cx="204" cy="27" r="9" fill="#247A53" />
+      <text x="204" y="30.5" text-anchor="middle" class="sans" font-size="10" fill="#FFFFFF">✓</text>
+    </g>
+    <!-- Bottom nav -->
+    <rect x="620" y="476" width="256" height="50" fill="#FFFFFF" stroke="#ECEDF0" />
+    <text x="648" y="502" text-anchor="middle" class="sans" font-size="8" fill="#8C929F">Today</text>
+    <text x="694" y="502" text-anchor="middle" class="sans" font-size="8" font-weight="700" fill="#121316">Tasks</text>
+    <circle cx="694" cy="510" r="2" fill="#121316" />
+    <circle cx="748" cy="488" r="21" fill="#EEEEF1" />
+    <circle cx="748" cy="488" r="17" fill="#121316" />
+    <text x="748" y="494" text-anchor="middle" class="sans" font-size="19" fill="#FFFFFF">+</text>
+    <text x="802" y="502" text-anchor="middle" class="sans" font-size="8" fill="#8C929F">AI</text>
+    <text x="846" y="502" text-anchor="middle" class="sans" font-size="8" fill="#8C929F">Settings</text>
+  </g>
+  <text x="748" y="553" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#121316">TasksScreen · Swipe Actions</text>
+
+  <!-- PHONE 4: AssistantScreen (Dark) -->
+  <g filter="url(#cardShadow)">
+    <rect x="910" y="28" width="268" height="504" rx="38" fill="#1D1F24" />
+  </g>
+  <g clip-path="url(#p4)">
+    <rect x="916" y="34" width="256" height="492" fill="#0C0D10" />
+    <rect x="1010" y="44" width="68" height="16" rx="8" fill="#050607" />
+    <!-- Header -->
+    <circle cx="948" cy="86" r="15" fill="#F4F4F6" />
+    <text x="948" y="90.5" text-anchor="middle" class="sans" font-size="13" fill="#0C0D10">✦</text>
+    <text x="971" y="84" class="sans" font-size="15.5" font-weight="700" fill="#F4F4F6">Assistant</text>
+    <text x="971" y="97" class="sans" font-size="8.2" fill="#9EA5B3">Asks before changing schedule</text>
+    <!-- Bot welcome bubble -->
+    <g transform="translate(932, 118)">
+      <rect width="198" height="48" rx="14" fill="#14161B" stroke="#22252E" />
+      <text x="12" y="19" class="sans" font-size="8.6" fill="#F4F4F6">I'm your OffHours planner.</text>
+      <text x="12" y="31" class="sans" font-size="8.6" fill="#A0A6B2">Tell me what to add, move, or</text>
+      <text x="12" y="42" class="sans" font-size="8.6" fill="#A0A6B2">clear around IST work hours.</text>
+    </g>
+    <!-- User bubble -->
+    <g transform="translate(972, 178)">
+      <rect width="184" height="38" rx="14" fill="#F4F4F6" />
+      <text x="12" y="17" class="sans" font-size="8.7" font-weight="500" fill="#0C0D10">After work visit my friend</text>
+      <text x="12" y="29" class="sans" font-size="8.7" font-weight="500" fill="#0C0D10">from 7:30 to 8:30</text>
+    </g>
+    <!-- Bot reply -->
+    <g transform="translate(932, 226)">
+      <rect width="192" height="34" rx="13" fill="#14161B" stroke="#22252E" />
+      <text x="12" y="15" class="sans" font-size="8.5" fill="#F4F4F6">Got it! I'll pin that personal</text>
+      <text x="12" y="26" class="sans" font-size="8.5" fill="#F4F4F6">visit for 7:30 PM – 8:30 PM IST.</text>
+    </g>
+    <!-- Confirmation Card -->
+    <g transform="translate(932, 268)">
+      <rect width="218" height="96" rx="16" fill="#14161B" stroke="#2B2F3A" stroke-width="1.2" />
+      <text x="12" y="18" class="mono" font-size="7.8" fill="#A0A6B2">Is this the task?</text>
+      <text x="12" y="36" class="sans" font-size="12.5" font-weight="700" fill="#F4F4F6">Visit my friend</text>
+      <text x="12" y="51" class="mono" font-size="7.3" fill="#9EA5B3">Personal · 1h · P2 · 7:30 PM · Pinned</text>
+      <rect x="12" y="61" width="92" height="24" rx="12" fill="none" stroke="#2B2F3A" />
+      <text x="58" y="76" text-anchor="middle" class="sans" font-size="8.8" font-weight="600" fill="#F4F4F6">Dismiss</text>
+      <rect x="112" y="61" width="94" height="24" rx="12" fill="#F4F4F6" />
+      <text x="159" y="76" text-anchor="middle" class="sans" font-size="8.8" font-weight="700" fill="#0C0D10">Add</text>
+    </g>
+    <!-- Animated Thinking indicator -->
+    <g transform="translate(932, 376)">
+      <rect width="92" height="26" rx="13" fill="#14161B" stroke="#22252E" />
+      <circle cx="16" cy="13" r="2.5" fill="#F4F4F6" class="b1" />
+      <circle cx="25" cy="13" r="2.5" fill="#F4F4F6" class="b2" />
+      <circle cx="34" cy="13" r="2.5" fill="#F4F4F6" class="b3" />
+      <text x="44" y="16" class="sans" font-size="8.2" fill="#A0A6B2">Gemini</text>
+    </g>
+    <!-- Composer -->
+    <g transform="translate(916, 430)">
+      <rect width="256" height="46" fill="#14161B" stroke="#22252E" />
+      <circle cx="24" cy="23" r="13" fill="#1D2027" />
+      <text x="24" y="27" text-anchor="middle" class="sans" font-size="11" fill="#F4F4F6">🎤</text>
+      <rect x="44" y="8" width="166" height="30" rx="15" fill="#0C0D10" stroke="#2B2F3A" />
+      <text x="58" y="26.5" class="sans" font-size="8.5" fill="#6B717E">Add, move, or ask…</text>
+      <circle cx="231" cy="23" r="13" fill="#F4F4F6" />
+      <text x="231" y="26.5" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#0C0D10">➤</text>
+    </g>
+    <!-- Dark bottom nav -->
+    <rect x="916" y="476" width="256" height="50" fill="#14161B" stroke="#22252E" />
+    <text x="944" y="502" text-anchor="middle" class="sans" font-size="8" fill="#6B717E">Today</text>
+    <text x="990" y="502" text-anchor="middle" class="sans" font-size="8" fill="#6B717E">Tasks</text>
+    <circle cx="1044" cy="488" r="21" fill="#1D2027" />
+    <circle cx="1044" cy="488" r="17" fill="#F4F4F6" />
+    <text x="1044" y="494" text-anchor="middle" class="sans" font-size="19" fill="#0C0D10">+</text>
+    <text x="1098" y="502" text-anchor="middle" class="sans" font-size="8" font-weight="700" fill="#F4F4F6">AI</text>
+    <circle cx="1098" cy="510" r="2" fill="#F4F4F6" />
+    <text x="1142" y="502" text-anchor="middle" class="sans" font-size="8" fill="#6B717E">Settings</text>
+  </g>
+  <text x="1044" y="553" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#121316">AssistantScreen · Dark</text>
+</svg>

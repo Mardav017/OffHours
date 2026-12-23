@@ -1,745 +1,374 @@
 <div align="center">
 
-<img src="app/src/main/res/drawable/ic_offhours_mark.png" alt="OffHours Logo" width="96" height="96" />
+<img src="docs/assets/hero-banner.svg" alt="OffHours — Protect your work hours, reclaim your off-hours" width="100%" />
 
-# OffHours
+<p>
+  <a href="#ui-showcase"><img src="https://img.shields.io/badge/Platform-Android%20%28API%2024%E2%80%9337%29-121316?style=for-the-badge&logo=android&logoColor=57C28D" alt="Platform Android" /></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Kotlin-2.4.21-1B1E24?style=for-the-badge&logo=kotlin&logoColor=F4F4F6" alt="Kotlin" /></a>
+  <a href="#ui-showcase"><img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-14161B?style=for-the-badge&logo=jetpackcompose&logoColor=93C5FD" alt="Jetpack Compose" /></a>
+  <a href="#cloud-sync--architecture"><img src="https://img.shields.io/badge/Firebase-Firestore%20%2B%20AI%20Logic-1D2027?style=for-the-badge&logo=firebase&logoColor=FBBF24" alt="Firebase" /></a>
+  <a href="#ist-scheduling-engine"><img src="https://img.shields.io/badge/Timezone-IST%20%28UTC%2B05%3A30%29-15211C?style=for-the-badge&logoColor=57C28D" alt="IST UTC+05:30" /></a>
+</p>
 
-**Protect your work hours. Reclaim the rest of your day.**
+<p>
+  <strong>An editorial monochrome Android task planner built for Indian Standard Time (IST).</strong><br/>
+  Separates protected work blocks from personal off-hours, auto-slots flexible tasks with 10-minute buffers,<br/>
+  and pairs a Gemini AI assistant with an instant on-device natural-language parser.
+</p>
 
-An editorial monochrome Android task & daily schedule planner built with **Kotlin**, **Jetpack Compose (Material 3)**, **Firebase Firestore**, **Google Sign-In**, and **Firebase AI Logic (Gemini)** — engineered around fixed **IST (Asia/Kolkata, UTC+05:30)** work hours.
-
-![Platform](https://img.shields.io/badge/Platform-Android%20(API%2024--37)-141518?style=flat-square&logo=android&logoColor=white)
-![Language](https://img.shields.io/badge/Kotlin-2.4.21-141518?style=flat-square&logo=kotlin&logoColor=white)
-![UI](https://img.shields.io/badge/Jetpack%20Compose-Material%203-141518?style=flat-square&logo=jetpackcompose&logoColor=white)
-![Backend](https://img.shields.io/badge/Firebase-Firestore%20%7C%20Auth%20%7C%20AI%20Logic-141518?style=flat-square&logo=firebase&logoColor=white)
-![Timezone](https://img.shields.io/badge/Timezone-IST%20(UTC%2B05%3A30)-247A53?style=flat-square)
-![Themes](https://img.shields.io/badge/Themes-System%20%7C%20Light%20%7C%20Dark-5D626E?style=flat-square)
-
-<br />
-
-[Quick Start](#-quick-start) · [UI Screens](#-ui-screens--wireframe-showcase) · [Architecture](#-architecture--flows) · [Usage Examples](#-interactive-usage-examples) · [Cloud Schema](#-multi-user-firestore-schema) · [Testing](#-build--test-commands)
+<p>
+  <a href="#features">Features</a> &bull;
+  <a href="#design-system">Design System</a> &bull;
+  <a href="#ui-showcase">UI Showcase</a> &bull;
+  <a href="#ist-scheduling-engine">Scheduling Engine</a> &bull;
+  <a href="#voice--ai-pipeline">Voice &amp; AI</a> &bull;
+  <a href="#hands-free-entry-points">Deep Links</a> &bull;
+  <a href="#getting-started">Getting Started</a>
+</p>
 
 </div>
 
 ---
 
-## Table of Contents
+## Features
 
-- [Core Concept](#-core-concept)
-- [Design System: Editorial Monochrome (Light & Dark)](#-design-system-editorial-monochrome-light--dark)
-- [UI Screens & Wireframe Showcase](#-ui-screens--wireframe-showcase)
-  - [1. Sign-In Gate (`AuthScreen`)](#1-sign-in-gate-authscreen)
-  - [2. Today Timeline (`TodayScreen`)](#2-today-timeline-todayscreen)
-  - [3. All Tasks (`TasksScreen`)](#3-all-tasks-tasksscreen)
-  - [4. Gemini AI Assistant (`AssistantScreen`)](#4-gemini-ai-assistant-assistantscreen)
-  - [5. Settings & Backup (`SettingsScreen`)](#5-settings--backup-settingsscreen)
-  - [6. Task Editor Sheet (`TaskEditorSheet`)](#6-task-editor-sheet-taskeditorsheet)
-  - [7. Voice Quick-Add Overlay (`VoiceActionActivity`)](#7-voice-quick-add-overlay-voiceactionactivity)
-  - [8. Home Screen Widget (`Personal tasks`)](#8-home-screen-widget-personal-tasks)
-- [Interactive Usage Examples](#-interactive-usage-examples)
-- [Architecture & Flows](#-architecture--flows)
-- [Scheduling Engine Rules](#-scheduling-engine-rules)
-- [Gemini AI Assistant & Smart Voice Parsing](#-gemini-ai-assistant--smart-voice-parsing)
-- [Hands-Free Entry Points & Deep Links](#-hands-free-entry-points--deep-links)
-- [Multi-User Firestore Schema & Security Rules](#-multi-user-firestore-schema--security-rules)
-- [Notifications & Background Automation](#-notifications--background-automation)
-- [Permissions](#-permissions)
-- [Project Structure](#-project-structure)
-- [Quick Start](#-quick-start)
-- [Build & Test Commands](#-build--test-commands)
+| Capability | What OffHours Does |
+| :--- | :--- |
+| **Protected Work Hours** | Locks your configured work window (e.g., `09:30 AM – 07:30 PM IST`) strictly for `WORK` tasks while automatically routing `PERSONAL` tasks to morning/evening off-hours. |
+| **Deterministic IST Engine** | Pure-Kotlin scheduler (`SchedulingEngine`) that pins fixed-time events first, inserts `+10m` breathing gaps between tasks, prioritizes overdue roll-forwards, and recalculates on every change. |
+| **Dual-Path AI & Voice** | Speaks naturally to **Gemini** (`Firebase.ai` with structured JSON tool calls) and falls back seamlessly to an instant offline regex/time parser (`NaturalLanguageTaskParser`). |
+| **Human-in-the-Loop Safety** | AI proposals always surface a tactile **Confirmation Card** (*"Is this the task?"*) so nothing touches your calendar until you approve or edit it. |
+| **Editorial Light & Dark UI** | High-contrast monochrome Material 3 palette inspired by calm print typography, bundled with **Plus Jakarta Sans** and **JetBrains Mono** `.ttf` fonts. |
+| **Live Cloud Sync & Auth** | Real-time Firestore snapshot sync across devices behind **Google Sign-In (Credential Manager)**, owner-scoped security rules, and **Firebase App Check**. |
+| **Personal Home Widget** | Scrollable `Personal tasks` app widget backed by `SharedPreferences` cache so errands stay visible without leaking work noise onto your home screen. |
+| **Hands-Free Android Surface** | Quick Settings tile, floating voice overlay (`VoiceActionActivity`), Share Sheet `text/plain` capture, dynamic App Shortcuts, App Actions, and `offhours://` deep links. |
+| **Exact Alarms & Digest** | `AlarmManager` task reminders plus a daily **21:00 IST** reschedule/summary trigger restored automatically after reboot via `BootReceiver`. |
 
 ---
 
-## Core Concept
+## Design System
 
-OffHours separates your workday from your personal life automatically so personal errands never collide with meetings and work tasks never spill into your evenings:
+<img src="docs/assets/theme-preview.svg" alt="OffHours Light and Dark Editorial Monochrome Theme Tokens and Typography" width="100%" />
 
-| Rule | Default Behavior | Configurable? |
-| :--- | :--- | :--- |
-| **Protected Work Hours** | Mon–Fri, **09:30 AM – 07:30 PM IST** (non-editable block) | Yes (start, end, weekdays) |
-| **Personal Tasks** | Scheduled strictly **outside** work hours (anytime on weekends/off-days) | Yes |
-| **Work Tasks** | Scheduled strictly **inside** work hours on working days | Yes |
-| **Task Buffer** | **10 min** breathing room between consecutive tasks | Yes (`0–60 min`) |
-| **Auto Carry-Over** | Overdue tasks are marked `MISSED`, increment `carryOverCount`, and roll forward | Automatic on open, refresh, change & **9:00 PM IST** daily alarm |
-| **Reminder Lead Time** | Local alarm fires **5 min** before a task starts | Yes (`0–60 min`) |
-| **Assistant Mode** | Shows confirmation cards before applying changes | Yes (`autoApplyAssistantActions` toggle) |
-| **Theme** | Follows device setting (`System`) | Yes (`System` / `Light` / `Dark`) |
+<details>
+<summary><strong>Explore exact color tokens &amp; bundled typography (Light &amp; Dark)</strong></summary>
 
----
+<br/>
 
-## Design System: Editorial Monochrome (Light & Dark)
-
-OffHours pairs high-contrast obsidian and alabaster surfaces with subtle topographic wave artwork (`img_wave_dark.jpg` and `img_wave_light.jpg`), rounded capsule navigation, and crisp typography bundled locally in `res/font/`.
-
-| Token | Light Theme | Dark Theme | Role |
+| Token | Light Mode | Dark Mode | Usage |
 | :--- | :---: | :---: | :--- |
-| `background` | `#F7F7F8` | `#0C0D10` | Screen canvas |
-| `surface` | `#FFFFFF` | `#14161B` | Cards, sheets, bottom bar |
-| `primary` | `#121316` | `#F4F4F6` | Active pills, FAB `+`, primary CTAs |
-| `heroSurface` | `#141518` | `#1B1E24` | Featured wave summary card, editor body |
-| `inverseCard` | `#141518` | `#F3F3F1` | Next focal timeline task card |
-| `workBlock` | `#ECEEF2` | `#161920` | Protected non-editable work hours block |
-| `priorityHigh` | `#C9443A` | `#EF6B60` | P1 dot, `NOW` marker, delete swipe |
-| `priorityMedium` | `#B87D14` | `#E6B34C` | P2 dot |
-| `priorityLow` | `#667085` | `#98A2B3` | P3 dot |
-| `doneGreen` | `#247A53` | `#57C28D` | Completed check, complete swipe |
-| `warningAmber` | `#A16207` | `#FBBF24` | `Carried over (n)` badge |
+| `background` | `#F7F7F8` | `#0C0D10` | Primary screen canvas |
+| `surface` | `#FFFFFF` | `#14161B` | Standard task cards & sheets |
+| `surfaceVariant` | `#EEEEF1` | `#1D2027` | Pills, segmented controls & inputs |
+| `primary` | `#121316` | `#F4F4F6` | Ink headlines, active tabs & CTAs |
+| `heroSurface` | `#141518` | `#1B1E24` | Wave summary bento header card |
+| `inverseCard` | `#121316` | `#F3F3F1` | Focal active task & confirmation card |
+| `workBlock` / `border` | `#ECEEF2` / `#D5D9E1` | `#161920` / `#282D38` | Locked work hours timeline frame |
+| `priorityHigh` | `#C9443A` | `#EF6B60` | Urgent indicator & live `NOW` line |
+| `priorityMedium` | `#B87D14` | `#E6B34C` | Balanced priority badge |
+| `priorityLow` | `#667085` | `#98A2B3` | Calm low-priority metadata |
+| `doneGreen` | `#247A53` | `#57C28D` | Completion states & off-hours accent |
+| `warningAmber` | `#A16207` | `#FBBF24` | Overdue `Carried (N)` roll-forward badge |
 
-**Typography:**
-- **Display & UI:** `Plus Jakarta Sans` (`app/src/main/res/font/plus_jakarta_sans.ttf`)
-- **Tabular Times, Dates & Badges:** `JetBrains Mono` (`app/src/main/res/font/jetbrains_mono.ttf`)
+- **Display / Body:** `Plus Jakarta Sans` (`app/src/main/res/font/plus_jakarta_sans.ttf`)
+- **Timestamps / Durations / Badges:** `JetBrains Mono` (`app/src/main/res/font/jetbrains_mono.ttf`)
+- **Decorative Textures:** `img_wave_light.jpg` and `img_wave_dark.jpg` subtly layered inside bento cards.
 
-**Adaptive Layout:**
-- **Compact (`< 600.dp`):** Docked `OffHoursBottomBar` with 4 destinations flanking an elevated circular `+` Quick Add button.
-- **Medium / Expanded (`>= 600.dp`):** Automatically switches to `OffHoursNavRail` on the side for tablets and foldables.
-
----
-
-## UI Screens & Wireframe Showcase
-
-Click any expandable panel below to inspect every screen's layout, interactive elements, states, and visual textures.
-
-> **Bundled visual assets:**
-> <br/>
-> <img src="app/src/main/res/drawable/img_wave_dark.jpg" alt="Dark Wave Card Texture" width="240" />
-> <img src="app/src/main/res/drawable/img_wave_light.jpg" alt="Light Wave Card Texture" width="240" />
+</details>
 
 ---
 
-### 1. Sign-In Gate (`AuthScreen`)
+## UI Showcase
 
-> Required before reading or writing any user data in Firestore. Supports silent startup check (`GetGoogleIdOption`) plus an explicit **Sign in with Google** button (`GetSignInWithGoogleOption`).
+### Core App Flow
+<img src="docs/assets/screens-core.svg" alt="OffHours Core Screens — AuthScreen, TodayScreen, TasksScreen, AssistantScreen" width="100%" />
 
-```text
-+------------------------------------------+
-|          (● IST · UTC+05:30)             |
-|                                          |
-|              [ OffHours ]                |
-|                OffHours                  |
-|         Protect your work hours.         |
-|       Reclaim the rest of your day.      |
-|                                          |
-|  ┌────────────────────────────────────┐  |
-|  │ (lock) Work hours stay protected   │  |
-|  │        Mon-Fri 9:30 AM-7:30 PM IST │  |
-|  └────────────────────────────────────┘  |
-|  ┌────────────────────────────────────┐  |
-|  │ (clk)  Smart carry-over engine     │  |
-|  │        Missed tasks shift forward  │  |
-|  └────────────────────────────────────┘  |
-|  ┌────────────────────────────────────┐  |
-|  │ (ai)   Voice & AI scheduling       │  |
-|  │        Speak or chat, confirm 1st  │  |
-|  └────────────────────────────────────┘  |
-|                                          |
-|  [       Sign in with Google          ]  |
-|   Synced privately per Google account.   |
-+------------------------------------------+
-```
+### Companion Surfaces
+<img src="docs/assets/screens-companion.svg" alt="OffHours Companion Surfaces — TaskEditorSheet, SettingsScreen, VoiceActionActivity, Personal Tasks Widget" width="100%" />
 
 <details>
-<summary><b>Explore AuthScreen Details & Behavior</b></summary>
+<summary><strong>Interactive screen-by-screen walkthrough (all 8 surfaces)</strong></summary>
 
-- **File:** `app/src/main/java/com/example/ui/screens/AuthScreen.kt`
-- **Auth Engine:** `GoogleAuthHelper` using Jetpack `CredentialManager` (strictly one credential option per `GetCredentialRequest` for responsive API 36 bottom sheets).
-- **Security:** Strictly per-user isolation — no anonymous or email/password fallbacks exist anywhere in the codebase.
-- **Account Switching:** Root UI wraps ViewModels in `key(uid) { ... }` so signing out tears down Firestore listeners, cancels task alarms, and clears the widget cache cleanly.
-- **TestTag:** `google_sign_in_button`
+<br/>
 
-</details>
-
----
-
-### 2. Today Timeline (`TodayScreen`)
-
-> Chronological vertical timeline for the selected IST date with a 7-day capsule switcher, wave-textured metrics bento card, protected Work Hours block, inverted focal task card, live `NOW` marker, and free-gap indicators.
-
-```text
-+------------------------------------------+
-| December 21, 2026 · IST     [↻]   ( M )  |
-| Today                                    |
-|                                          |
-|  Mon  Tue  Wed  Thu  Fri  Sat  Sun       |
-|  (21)  22   23   24   25   26   27       |
-|   •                                      |
-|                                          |
-| ┌~~~~~~~~~~~~~~ Wave Card ~~~~~~~~~~~~~┐ |
-| │     3      │     1      │   2h 40m   │ |
-| │ Left today │ Completed  │ Free time  │ |
-| └~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~┘ |
-| ╭──────────────────────────────────────╮ |
-| │  ●━━ (NOW · 11:45 AM) ────────────── │ |
-| │  ▪  ┌──────────────────────────────┐ │ |
-| │  │  │ [briefcase] Work Hours  [🔒] │ │ |
-| │  │  │ Protected · 9:30 AM–7:30 PM  │ │ |
-| │  │  └──────────────────────────────┘ │ |
-| │  ●  ┌══ Inverted Focal Card ═══════┐ │ |
-| │  │  │ ● 7:30 PM – 8:30 PM          │ │ |
-| │  │  │ Visit my friend         ( )  │ │ |
-| │  │  │ [1h] [Personal] [🔒]         │ │ |
-| │  │  └══════════════════════════════┘ │ |
-| │  ○  ┌──────────────────────────────┐ │ |
-| │  │  │ ● 8:40 PM – 9:00 PM          │ │ |
-| │  │  │ Buy bread               ( )  │ │ |
-| │  │  │ 20m · Personal [Carried (1)] │ │ |
-| │  │  └──────────────────────────────┘ │ |
-| │  ·  2h 55m free · 9:00 PM–11:55 PM   │ |
-| ╰──────────────────────────────────────╯ |
-|  [Today]  [Tasks]  ( + )  [AI]  [Prefs]  |
-+------------------------------------------+
-```
-
-<details>
-<summary><b>Explore TodayScreen Details & Interactions</b></summary>
-
-- **File:** `app/src/main/java/com/example/ui/screens/TodayScreen.kt`
-- **Week Strip:** Tap any day pill (`Mon`–`Sun`) to preview past, present, or future schedules; the selected day elevates into a tall high-contrast capsule.
-- **Summary Card:** Dynamically counts *Left today*, *Completed*, and *Free time* (sum of upcoming free gaps `>= 30 min`).
-- **Focal Card:** The next upcoming incomplete task automatically renders in high-contrast inverted colors (`obsidian` on Light theme, `ivory` on Dark theme).
-- **Protected Work Block:** Rendered only on active working days (`workDays`) and visually locked.
-- **Actions:** Tap `↻` (`recalculate_schedule_button`) to rebuild schedule against Firestore; tap any task card to edit; tap the `48.dp` circular checkbox to complete/reopen; tap avatar (`today_avatar_button`) to jump to Settings.
+1. **`AuthScreen` (`ui/screens/AuthScreen.kt`)**
+   - Calm dark editorial welcome screen with Google Sign-In powered by Jetpack `CredentialManager` (`GetSignInWithGoogleOption`).
+   - Zero anonymous auth — Firestore reads and writes are strictly gated behind an authenticated Google account.
+2. **`TodayScreen` (`ui/screens/TodayScreen.kt`)**
+   - Horizontal **capsule date strip** highlighting the active IST day.
+   - Flowing **wave summary bento** showing work vs. personal balance and completion progress.
+   - Vertical timeline featuring the **locked Work Hours block**, inverted high-contrast **focal task card**, blinking **`NOW`** indicator, **`Carried (N)`** amber badges for overdue tasks, and a centered **`+` FAB**.
+3. **`TasksScreen` (`ui/screens/TasksScreen.kt`)**
+   - Filterable master list (`All`, `Personal`, `Work`, `Done`, `Missed`) with search and category pills.
+   - **Swipe gestures** to mark complete or delete/reschedule with Snackbar feedback and `48dp` minimum accessible touch targets.
+4. **`AssistantScreen` (`ui/screens/AssistantScreen.kt`)**
+   - Conversational planner with animated thinking indicator and direct microphone button (`RecognizerIntent`).
+   - Renders Gemini's structured proposals as interactive **Confirmation Cards** (`Edit` / `Confirm`) before executing any mutation.
+5. **`TaskEditorSheet` (`ui/components/TaskEditorSheet.kt`)**
+   - Material 3 modal bottom sheet with segmented **Personal / Work** toggle, priority chips (`High`, `Medium`, `Low`), duration presets, optional IST date/time picker, **Pin Fixed Time** lock toggle, and notes.
+6. **`SettingsScreen` (`ui/screens/SettingsScreen.kt`)**
+   - Configures work-day start/end times in IST, working weekdays, theme mode (`System` / `Light` / `Dark`), notification & exact-alarm permissions, manual schedule re-sync, and account sign-out.
+7. **`VoiceActionActivity` (`voice/VoiceActionActivity.kt`)**
+   - Excluded-from-recents floating capture overlay triggered from the Quick Settings tile, launcher shortcut, App Actions, or Android Share Sheet (`text/plain`).
+   - Shows live extracted smart chips (category, duration, pinned time, priority) before saving straight to Firestore.
+8. **`Personal tasks` Home Widget (`widget/OffHoursWidgetProvider.kt`)**
+   - Scrollable `RemoteViewsService` list reading from `SharedPreferences("offhours_widget_cache")` (`cached_personal_tasks_json_v2`).
+   - Intentionally displays **only `PERSONAL` tasks** with quick-check completion and manual refresh button.
 
 </details>
 
 ---
 
-### 3. All Tasks (`TasksScreen`)
+## IST Scheduling Engine
 
-> Searchable, filterable, sortable master list across all dates with haptic swipe-to-complete and swipe-to-delete gestures.
+<img src="docs/assets/scheduling-flow.svg" alt="OffHours Animated Deterministic IST Scheduling Flow" width="100%" />
 
-```text
-+------------------------------------------+
-| ┌~~~~~~~~~~~~ Dark Header ~~~~~~~~~~~~~┐ |
-| │ 12 total tasks    [⇅ Sort: Deadline] │ |
-| │ All Tasks                            │ |
-| │ ┌──────────────────────────────────┐ │ |
-| │ │ 🔍 Search tasks or notes…        │ │ |
-| │ └──────────────────────────────────┘ │ |
-| └~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~┘ |
-|  (All) (Scheduled) (Pending) (Done) ...  |
-|  (All) (Personal) (Work)                 |
-|                                          |
-| ┌──────────────────────────────────────┐ |
-| │ ● Today · 7:30 PM [🔒]               │ |
-| │ Visit my friend                 ( )  │ |
-| │ [1h] [Personal]                      │ |
-| └──────────────────────────────────────┘ |
-|  ← Swipe left: Delete   Swipe right: ✓ → |
-| ┌──────────────────────────────────────┐ |
-| │ ● Tomorrow · 8:40 PM                 │ |
-| │ Buy bread                       ( )  │ |
-| │ [20m] [Personal] [Carried (1)]       │ |
-| └──────────────────────────────────────┘ |
-|  [Today]  [Tasks]  ( + )  [AI]  [Prefs]  |
-+------------------------------------------+
-```
+### Scheduling Rules (executed in strict order)
 
-<details>
-<summary><b>Explore TasksScreen Details & Filters</b></summary>
+1. **Lock Protected Work Block** — Reserves your configured `workStart`–`workEnd` window on working days exclusively for `WORK` tasks. Non-working days open the entire `06:00 AM – 11:55 PM IST` canvas to all tasks.
+2. **Pin Fixed-Time Events** — Tasks with `lockTime = true` (e.g., *"Visit my friend from 7:30 to 8:30"*) claim their exact IST interval first.
+3. **Prioritize Carried-Over Tasks** — Unfinished past tasks marked `MISSED` roll forward into today's earliest compatible open window and increment their `carryOverCount` (`Carried (N)` badge).
+4. **Sort Flexible Queue** — Remaining tasks order deterministically by `Priority` (`HIGH` → `MEDIUM` → `LOW`), deadline proximity, and creation order.
+5. **Enforce `+10m` Breathing Buffer** — Every automatically placed task keeps a 10-minute buffer from neighboring blocks so the day stays realistic and calm.
 
-- **File:** `app/src/main/java/com/example/ui/screens/TasksScreen.kt`
-- **Search:** Instant case-insensitive filtering over task `title` and `notes`.
-- **Status Filters:** `All` · `Scheduled` · `Pending` · `Done` · `Carried / Missed`.
-- **Type Filters:** `All` · `Personal` · `Work`.
-- **Sort Toggle:** Switches between **Deadline** (incomplete first, then earliest deadline/scheduled time) and **Priority** (`P1 High` → `P2 Medium` → `P3 Low`).
-- **Swipe Gestures:** `SwipeToDismissBox` with haptic feedback (`LongPress`):
-  - **Swipe Right →** toggles task completed/reopened (forest sage background).
-  - **Swipe Left →** deletes task from Firestore and recalculates schedule (signal coral background).
-
-</details>
-
----
-
-### 4. Gemini AI Assistant (`AssistantScreen`)
-
-> Conversational scheduling assistant powered by **Firebase AI Logic** (`gemini-4-hydrogen` primary, `gemini-3.5-flash-lite` automatic fallback) with voice dictation and interactive confirmation cards.
-
-```text
-+------------------------------------------+
-| (✦) Assistant                            |
-|     Asks before changing your schedule   |
-|                                          |
-| ┌──────────────────────────────────────┐ |
-| │ I'm your OffHours planner. Tell me   │ |
-| │ what you need to do, move, or clear. │ |
-| └──────────────────────────────────────┘ |
-|                                          |
-|        ┌───────────────────────────────┐ |
-|        │ After work visit my friend    │ |
-|        │ from 7:30 to 8:30             │ |
-|        └───────────────────────────────┘ |
-| ┌──────────────────────────────────────┐ |
-| │ Got it! I'll pin that personal visit │ |
-| │ for 7:30 PM – 8:30 PM IST.           │ |
-| └──────────────────────────────────────┘ |
-| ┌──────────────────────────────────────┐ |
-| │ Is this the task?                    │ |
-| │ Visit my friend                      │ |
-| │ Personal · 1h · P2 · 7:30 PM · Pinned│ |
-| │ [  Dismiss  ]   [       Add       ]  │ |
-| └──────────────────────────────────────┘ |
-|                                          |
-| (Today need to buy bread…) (Show sched…) |
-| [(🎤)] [ Add, move, or ask…     ] [(➤)]  |
-|  [Today]  [Tasks]  ( + )  [AI]  [Prefs]  |
-+------------------------------------------+
-```
-
-<details>
-<summary><b>Explore AssistantScreen Details & Tools</b></summary>
-
-- **File:** `app/src/main/java/com/example/ui/screens/AssistantScreen.kt`
-- **Voice Dictation:** Uses Android `SpeechRecognizer` with runtime `RECORD_AUDIO` permission handling (`assistant_mic_button`).
-- **Quick Suggestions:** Shown automatically on a fresh chat to get started with one tap.
-- **Confirmation Cards:** Every proposed mutation displays a card before executing (for `add_task`, explicitly asking **"Is this the task?"**). When **Auto-apply** is enabled in Settings, cards execute immediately and transition to green check status.
-- **Error Transparency:** Real timeouts, quota limits, or network errors render inline in an error bubble — never silent mocks.
-
-</details>
-
----
-
-### 5. Settings & Backup (`SettingsScreen`)
-
-> Grouped monochrome control center for account management, widget pinning, IST work hours, reminders, theming, AI behavior, JSON import/export, and tappable example phrases.
-
-```text
-+------------------------------------------+
-| Preferences & Sync                       |
-| Settings                                 |
-|                                          |
-| ┌─ Account & Cloud Sync ───────────────┐ |
-| │ (M) Mardav                  [Sign Out]│ |
-| │     user@example.com                 │ |
-| └──────────────────────────────────────┘ |
-| ┌─ Hands-Free & Home Widget ───────────┐ |
-| │ Pin Personal tasks to home screen.   │ |
-| │ [  + Add Widget to Home Screen    ]  │ |
-| └──────────────────────────────────────┘ |
-| ┌─ Work Hours (IST) ───────────────────┐ |
-| │ [ Start: 9:30 AM ] [ End: 7:30 PM ]  │ |
-| │ (M) (T) (W) (T) (F) (S) (S)          │ |
-| │ Buffer between tasks: 10 min         │ |
-| │ ──●─────────  [0m][5m][10m][15m][30m]│ |
-| └──────────────────────────────────────┘ |
-| ┌─ Notifications ──────────────────────┐ |
-| │ 🔔 Reminders enabled         [Allow] │ |
-| │ Lead time: 5 min [0m][5m][10m][15m]  │ |
-| └──────────────────────────────────────┘ |
-| ┌─ Appearance ─────────────────────────┐ |
-| │ (  System  |   Light   |    Dark   ) │ |
-| └──────────────────────────────────────┘ |
-| ┌─ AI Assistant ───────────────────────┐ |
-| │ Auto-apply assistant actions    [○─] │ |
-| └──────────────────────────────────────┘ |
-| ┌─ Backup & Data ──────────────────────┐ |
-| │ [  ↓ Export  ]   [   ↑ Import    ]   │ |
-| │ [     Clear completed tasks      ]   │ |
-| └──────────────────────────────────────┘ |
-| ┌─ How to use · Try a phrase ──────────┐ |
-| │ ✦ "Today need to buy bread..."       │ |
-| └──────────────────────────────────────┘ |
-+------------------------------------------+
-```
-
-<details>
-<summary><b>Explore SettingsScreen Sections</b></summary>
-
-- **File:** `app/src/main/java/com/example/ui/screens/SettingsScreen.kt`
-- **Backup & Data:** Uses Android's zero-permission Storage Access Framework (`CreateDocument` / `OpenDocument`) to export/import `offhours-backup.json` containing both `settings` and `tasks`.
-- **Widget Pinning:** Calls `AppWidgetManager.requestPinAppWidget(...)` on Android 8+ with a graceful manual fallback message on older devices/launchers.
-- **Buffer Slider + Chips:** Both interactive slider snapping to 5-min increments and one-tap chips (`0m`, `5m`, `10m`, `15m`, `30m`).
-- **Tappable Examples:** Tapping any phrase under *How to use* jumps straight to `AssistantScreen` and sends it to Gemini.
-
-</details>
-
----
-
-### 6. Task Editor Sheet (`TaskEditorSheet`)
-
-> High-contrast modal bottom sheet with a dark rounded editorial container and segmented pill navigation (`Details | Timing | Notes`).
-
-```text
-+------------------------------------------+
-| New Task                          [🗑][✕] |
-| ┌──────────────────────────────────────┐ |
-| │ ( Details  |   Timing   |   Notes  ) │ |
-| │                                      │ |
-| │ ┌─ Task title ─────────────────────┐ │ |
-| │ │ Buy bread                        │ │ |
-| │ └──────────────────────────────────┘ │ |
-| │ Bucket                               │ |
-| │ [Personal · Off-Hrs] [Work · 09:30…] │ |
-| │ Priority                             │ |
-| │ [● High]   [● Medium]   [● Low]      │ |
-| │ Duration · 20m                       │ |
-| │ [10m][15m][20m][30m][45m][60m][90m]  │ |
-| └──────────────────────────────────────┘ |
-| 🔔 Notify me (5m prior)     [ Add Task ] |
-+------------------------------------------+
-```
-
-<details>
-<summary><b>Explore TaskEditorSheet Tabs</b></summary>
-
-- **File:** `app/src/main/java/com/example/ui/components/TaskEditorSheet.kt`
-- **Details:** Title (`1–200` chars), bucket (`Personal` vs `Work`), priority (`High`, `Medium`, `Low`), scrollable duration presets (`10m` – `120m`).
-- **Timing:** Native `DatePickerDialog` for target IST date, `TimePickerDialog` for preferred start time (with Clear button), optional deadline date picker, and **Pin / Lock slot** toggle.
-- **Notes:** Multi-line notes input (`0–2000` chars).
-- **Footer:** Live reminder preview based on `notificationLeadMinutes` and Save/Add button.
-
-</details>
-
----
-
-### 7. Voice Quick-Add Overlay (`VoiceActionActivity`)
-
-> Lightweight translucent overlay launched from the home screen widget mic icon, long-press app shortcuts, Share menu (`text/plain`), Quick Settings tile, or Android App Actions.
-
-```text
-+------------------------------------------+
-|       (dimmed background overlay)        |
-|                                          |
-| ┌──────────────────────────────────────┐ |
-| │ Voice Quick Add                  [✕] │ |
-| │ [(🎤)] [ Handle bank paperwork…    ] │ |
-| │ ┌──────────────────────────────────┐ │ |
-| │ │ Is this the task?                │ │ |
-| │ │ Handle bank paperwork            │ │ |
-| │ │ Personal                         │ │ |
-| │ │ How long will this take?         │ │ |
-| │ │ [15m][20m][30m][45m][60m][90m]   │ │ |
-| │ └──────────────────────────────────┘ │ |
-| │ [  Cancel  ]   [  Add (disabled) ]   │ |
-| └──────────────────────────────────────┘ |
-+------------------------------------------+
-```
-
-<details>
-<summary><b>Explore VoiceActionActivity Behavior</b></summary>
-
-- **File:** `app/src/main/java/com/example/voice/VoiceActionActivity.kt`
-- **Smart Duration Guard:** When a spoken task lacks an explicit or recognizable duration (like *"Handle bank paperwork today"*), the overlay displays **"How long will this take?"** chips (`15m`–`120m`) and keeps **Add** disabled until you pick one.
-- **Instant Parse:** Uses the pure-Kotlin `NaturalLanguageTaskParser` so voice confirmation works instantly even offline.
-
-</details>
-
----
-
-### 8. Home Screen Widget (`Personal tasks`)
-
-> Scrollable dark obsidian widget showing **all incomplete Personal tasks** (never office Work tasks) across today, tomorrow, future dates, and unscheduled items.
-
-```text
-┌────────────────────────────────────┐
-│ Personal tasks            [↻] [🎤] │
-├────────────────────────────────────┤
-│ ( )  Visit my friend               │
-│      Today · 7:30 PM · 1h          │
-├────────────────────────────────────┤
-│ ( )  Buy bread                     │
-│      Today · 8:40 PM · 20m         │
-├────────────────────────────────────┤
-│ ( )  Read book                     │
-│      Unscheduled · 45m             │
-└────────────────────────────────────┘
-```
-
-<details>
-<summary><b>Explore Widget Architecture & Privacy</b></summary>
-
-- **Files:** `OffHoursWidgetProvider.kt`, `OffHoursWidgetService.kt`, `WidgetCache.kt`
-- **Filter (`WidgetTaskFilter`):** Includes only `type == PERSONAL && status != DONE`. Scheduled tasks appear chronologically first, followed by unscheduled personal tasks ordered by priority and duration.
-- **Controls:**
-  - **Checkbox** → optimistic immediate removal + syncs completion to Firestore.
-  - **Row text / header** → opens `TodayScreen` (`offhours://today`).
-  - **Refresh `↻`** → fetches latest tasks from Firestore & updates cache.
-  - **Mic `🎤`** → opens `VoiceActionActivity`.
-- **Cache Privacy:** Stored in `SharedPreferences("offhours_widget_cache")` under key `cached_personal_tasks_json_v2` and wiped synchronously on sign-out.
-
-</details>
-
----
-
-## Interactive Usage Examples
-
-<details open>
-<summary><b>Natural Language & Voice Parsing Examples</b></summary>
-
-| Spoken / Typed Input | Clean Title | Type | Time Slot (IST) | Duration | Locked? |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| `"Today need to buy bread so add to task"` | `Buy bread` | Personal | Auto (outside work) | `20m` *(est.)* | No |
-| `"After work I need to visit my friend from 7:30 to 8:30"` | `Visit my friend` | Personal | `19:30 – 20:30` | `60m` | **Yes** |
-| `"I want to buy bananas today after work"` | `Buy bananas` | Personal | `19:30+` | `20m` *(est.)* | No |
-| `"Urgent client slides for work 90 minutes"` | `Urgent client slides` | Work | Inside `09:30–19:30` | `90m` | No |
-| `"Handle bank paperwork today"` | `Handle bank paperwork` | Personal | Auto | *Asks user (`15m–120m`)* | No |
-| `"Mark buy bread as done"` | *CompleteTask("Buy bread")* | — | — | — | — |
-| `"Move buy bread to tomorrow at 8:00 am"` | *MoveTask("Buy bread", +1d, 08:00)* | — | `08:00` | — | Yes |
-| `"Clear all completed tasks"` | *ClearCompleted* | — | — | — | — |
-
-</details>
-
-<details>
-<summary><b>Supported Assistant Tool Calls (Structured JSON)</b></summary>
-
-`GeminiAssistantService` forces structured output via `Schema.obj(...)` so every model turn produces a clean `reply` plus zero or more typed tool proposals:
-
-| Tool Name | Purpose | Key Parameters |
-| :--- | :--- | :--- |
-| `add_task` | Create a new task with optional pinning | `title`, `durationMinutes`, `priority`, `deadlineIso`, `preferredTime`, `type`, `notes`, `lockTime` |
-| `update_task` | Edit fields on an existing task | `taskIdOrTitle`, mutable fields |
-| `complete_task` | Mark a task as `done` | `taskIdOrTitle` |
-| `delete_task` | Permanently delete a task | `taskIdOrTitle` |
-| `move_task` | Shift a task to another IST date/time | `taskIdOrTitle`, `deadlineIso`, `preferredTime`, `lockTime` |
-| `get_schedule` | Summarize tasks scheduled for a date | `deadlineIso` |
-| `clear_completed` | Remove all finished tasks in a batch | *(none)* |
-| `sync_schedule` | Recalculate schedule against Firestore | *(none)* |
-
-</details>
-
----
-
-## Architecture & Flows
-
-Core scheduling, time math, and parsing live in `com.example.core.*` with **zero Android, Compose, or Firebase imports**, keeping them fast and portable across JVM tests and future platforms.
+### Task Lifecycle State Machine
 
 ```mermaid
-flowchart TB
-    subgraph UI["Jetpack Compose UI (Material 3)"]
-        AUTH["AuthScreen\n(Google Sign-In)"]
-        TODAY["TodayScreen"]
-        TASKS["TasksScreen"]
-        AI_UI["AssistantScreen"]
-        SETTINGS["SettingsScreen"]
-        VOICE["VoiceActionActivity"]
-        WIDGET["Personal tasks Widget"]
-    end
-
-    VM["MainViewModel\n(StateFlow per UID)"]
-
-    subgraph CORE["Pure Kotlin Core (Zero Android Deps)"]
-        IST["IstTime (UTC+05:30)"]
-        ENGINE["SchedulingEngine"]
-        PARSER["NaturalLanguageTaskParser"]
-        MODELS["Models & WidgetTaskFilter"]
-    end
-
-    subgraph CLOUD["Firebase Cloud & AI"]
-        FS[("Firestore\nNamed Database")]
-        FBA["Firebase Auth\n(Credential Manager)"]
-        GEMINI["Firebase AI Logic\ngemini-4-hydrogen ->\ngemini-3.5-flash-lite"]
-    end
-
-    subgraph BG["System Integration"]
-        ALARM["TaskNotificationScheduler\n(Reminders + 9 PM IST)"]
-        CACHE["WidgetCache\n(SharedPreferences)"]
-    end
-
-    AUTH --> FBA
-    TODAY & TASKS & AI_UI & SETTINGS --> VM
-    VM --> ENGINE & IST & GEMINI
-    VM --> FS
-    FS --> CACHE --> WIDGET
-    FS --> ALARM
-    VOICE --> PARSER --> FS
-    WIDGET --> VOICE
-    WIDGET --> CACHE
+stateDiagram-v2
+    [*] --> PENDING : Captured (manual / voice / AI / share)
+    PENDING --> SCHEDULED : SchedulingEngine slots inside IST window
+    SCHEDULED --> SCHEDULED : Rescheduled (pin / edit / 21:00 IST refresh)
+    SCHEDULED --> DONE : Checked off (app / swipe / widget / AI)
+    PENDING --> DONE : Completed immediately
+    SCHEDULED --> MISSED : Past IST end-time without completion
+    MISSED --> SCHEDULED : Carried over to next day (carryOverCount + 1)
+    MISSED --> DONE : Completed late
+    DONE --> [*] : Cleared via ClearCompleted
 ```
 
 ---
 
-## Scheduling Engine Rules
+## Voice & AI Pipeline
 
-`SchedulingEngine.buildSchedule(tasks, settings, nowMillis)` runs deterministically across a **14-day lookahead**:
+<img src="docs/assets/voice-ai-pipeline.svg" alt="OffHours Dual-Path Voice and AI Assistant Pipeline" width="100%" />
 
-1. **Daily Windows:** Builds protected `WORK` blocks (`workStart`–`workEnd`) on active `workDays`; `PERSONAL` windows occupy the rest of the day (or the entire day on non-working days).
-2. **Preserve Fixed Items:** `DONE` tasks and unexpired `locked` tasks stay pinned at their exact timestamps.
-3. **Detect Overdue Tasks:** Scheduled tasks whose end time passed without completion become `MISSED`, increment `carryOverCount`, and are rescheduled from `now` forward.
-4. **Placement Priority Order:**
-   1. Tasks with an explicit `preferredTime` claim their slot first so flexible tasks flow around them.
-   2. Earliest `deadline` (tasks without deadlines last).
-   3. Highest `priority` (`1` High before `3` Low).
-   4. Longest `durationMinutes`.
-5. **Slot Fitting & Buffers:** Fits `durationMinutes` with `bufferMinutes` separation from occupied intervals.
-6. **Overflow Carry-Over:** Any task pushed beyond its `originalDate` automatically increments `carryOverCount`.
+### Natural-Language Examples
 
----
-
-## Gemini AI Assistant & Smart Voice Parsing
-
-- **Security:** Routed exclusively through **Firebase AI Logic (`Firebase.ai`)** with **Firebase App Check** (debug token wired via `configureAppCheck(this, intent)` in `MainActivity.onCreate()`, reCAPTCHA Enterprise in release builds). **No client-side API key is stored.**
-- **Model Failover:**
-  - **Primary:** `gemini-4-hydrogen` (`ThinkingLevel.LOW`, `25s` timeout)
-  - **Fallback:** `gemini-3.5-flash-lite` (`ThinkingLevel.MINIMAL`, `35s` timeout)
-  - Fails over **only** on transient timeouts, HTTP 429/503/504, or quota overload — never on HTTP 400/403 App Check errors or coroutine cancellation.
-- **Offline Voice Fallback:** `NaturalLanguageTaskParser` handles filler stripping, smart PM inference (e.g., *"7:30 to 8:30 after work"* → `19:30–20:30`), activity duration heuristics (`10m`–`90m`), and command classification without requiring network access.
-
----
-
-## Hands-Free Entry Points & Deep Links
-
-| Entry Point | Target / Action | Notes |
-| :--- | :--- | :--- |
-| `offhours://today` | `MainActivity` → `TodayScreen` | Also mapped from `offhours://summary` |
-| `offhours://tasks` | `MainActivity` → `TasksScreen` | Full searchable list |
-| `offhours://assistant` | `MainActivity` → `AssistantScreen` | Gemini chat |
-| `offhours://settings` | `MainActivity` → `SettingsScreen` | Preferences & backup |
-| `offhours://voice` | `VoiceActionActivity` | Voice quick-add overlay |
-| **Long-press Shortcuts** | *Voice add*, *Today*, *Assistant* | Defined in `res/xml/shortcuts.xml` |
-| **Quick Settings Tile** | *OffHours Voice* | `VoiceQuickAddTileService` |
-| **Share Sheet (`SEND`)** | `text/plain` → `VoiceActionActivity` | Share any text directly into a task |
-| **App Actions** | `CREATE_TASK`, `CREATE_THING`, `GET_THING`, `OPEN_APP_FEATURE` | Declared in `res/xml/shortcuts.xml` |
-
-> **Note:** Android routes *"Hey Google"* App Actions automatically only for Play Store installs or the **App Actions Test Tool** in Android Studio. On sideloaded debug builds, use the **widget mic button**, **long-press shortcut**, **Quick Settings tile**, or **Share menu**.
-
----
-
-## Multi-User Firestore Schema & Security Rules
-
-All data lives under per-user isolated paths inside the named database configured via `R.string.firestore_database_id`:
+| Spoken / Typed Input | Cleaned Title | Type | Time / Lock | Duration | Priority |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| *"Today need to buy bread so add to task"* | `Buy bread` | `PERSONAL` | Off-hours flexible | `20m` (est.) | `MEDIUM` |
+| *"After work visit my friend from 7:30 to 8:30"* | `Visit my friend` | `PERSONAL` | `19:30–20:30` (**Pinned**) | `60m` | `MEDIUM` |
+| *"Urgent finish quarterly report 1 hour"* | `Finish quarterly report` | `WORK` | Work-block flexible | `60m` | `HIGH` |
+| *"Tomorrow morning 7am stretch for 20 mins"* | `Stretch` | `PERSONAL` | Tomorrow `07:00` (**Pinned**) | `20m` | `MEDIUM` |
 
 <details>
-<summary><b>View <code>/users/{userId}/tasks/{taskId}</code> Schema</b></summary>
+<summary><strong>Gemini Structured JSON &amp; 8 Allowed Tool Actions</strong></summary>
 
-| Field | Type | Constraints |
+<br/>
+
+`GeminiAssistantService` configures `Firebase.ai.generativeModel(...)` with `responseMimeType = "application/json"` and a strict `Schema.obj(...)` contract:
+
+- **Primary Model:** `gemini-4-hydrogen` (`ThinkingLevel.LOW`, `25s` timeout)
+- **Fallback Model:** `gemini-3.5-flash-lite` (`ThinkingLevel.MINIMAL`, `35s` timeout)
+- **Offline Fallback:** Automatically invokes `NaturalLanguageTaskParser` on timeout, quota exhaustion, transient HTTP `429/503/504`, or network loss.
+
+| Tool Enum | Purpose | Key Parameters |
 | :--- | :--- | :--- |
-| `userId` | `string` | Immutable, must match `request.auth.uid` |
-| `title` | `string` | `1–200` chars |
-| `notes` | `string` | `0–2000` chars |
-| `durationMinutes` | `int` | `5–480` |
-| `priority` | `int` | `1–3` (`1`=High, `2`=Medium, `3`=Low) |
-| `deadline` | `int?` | Optional epoch ms (`>= 0`) |
-| `preferredTime` | `string?` | Optional `HH:mm` (24-hour IST) |
-| `type` | `string` | `personal` \| `work` |
-| `status` | `string` | `pending` \| `scheduled` \| `done` \| `missed` |
-| `scheduledStart` | `int?` | Optional epoch ms |
-| `scheduledEnd` | `int?` | Optional epoch ms |
-| `originalDate` | `string` | `YYYY-MM-DD` |
-| `carryOverCount` | `int` | `0–1000` |
-| `locked` | `bool` | Pin slot flag |
-| `createdAt` | `timestamp` | `FieldValue.serverTimestamp()`, immutable on update |
-| `updatedAt` | `timestamp` | `FieldValue.serverTimestamp()`, `<= request.time` |
+| `add_task` | Create a cleaned task proposal | `title`, `type`, `durationMinutes`, `priority`, `deadlineIso`, `preferredTime`, `lockTime`, `notes` |
+| `update_task` | Edit fields on an existing task | `taskIdOrTitle`, plus any updated fields |
+| `complete_task` | Mark a task `DONE` | `taskIdOrTitle` |
+| `delete_task` | Remove a task | `taskIdOrTitle` |
+| `move_task` | Move to another date or time slot | `taskIdOrTitle`, `deadlineIso`, `preferredTime`, `lockTime` |
+| `get_schedule` | Summarize the plan for an IST date | `deadlineIso` |
+| `clear_completed` | Remove all completed tasks | — |
+| `sync_schedule` | Re-run `SchedulingEngine` & persist diffs | — |
 
 </details>
 
+---
+
+## Cloud Sync & Architecture
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as User / Compose UI
+    participant CM as Credential Manager
+    participant Auth as Firebase Auth
+    participant VM as MainViewModel
+    participant DB as Firestore (Named DB)
+    participant Eng as SchedulingEngine
+    participant Sys as WidgetCache & AlarmManager
+
+    U->>CM: Tap "Sign in with Google"
+    CM-->>Auth: Google ID Token
+    Auth-->>VM: Authenticated FirebaseUser (uid)
+    VM->>DB: Subscribe snapshot listeners (/users/{uid}/tasks & settings)
+    DB-->>VM: Real-time Task & ScheduleSettings stream
+    U->>VM: Approve Confirmation Card / Add / Edit Task
+    VM->>Eng: Recompute deterministic IST slots (+10m gap)
+    Eng-->>VM: Updated task schedule
+    VM->>DB: Batch write owner-scoped task documents
+    VM->>Sys: Update personal-only WidgetCache + exact alarms (21:00 IST digest)
+    Sys-->>U: Home Widget & Reminders refreshed
+```
+
 <details>
-<summary><b>View <code>/users/{userId}/settings/preferences</code> Schema</b></summary>
+<summary><strong>Firestore schema &amp; security model</strong></summary>
 
-| Field | Type | Constraints |
-| :--- | :--- | :--- |
-| `userId` | `string` | Immutable, must match `request.auth.uid` |
-| `workStart` / `workEnd` | `string` | `HH:mm` (24-hour IST) |
-| `workDays` | `list<int>` | Up to 7 ISO weekdays (`1=Mon..7=Sun`) |
-| `bufferMinutes` | `int` | `0–60` |
-| `notificationLeadMinutes` | `int` | `0–60` |
-| `autoApplyAssistantActions` | `bool` | Skip confirmation cards when `true` |
-| `themeMode` | `string` | `system` \| `light` \| `dark` |
-| `createdAt` / `updatedAt` | `timestamp` | `FieldValue.serverTimestamp()`, `createdAt` immutable |
+<br/>
 
-</details>
-
-- **Rules file:** `firestore.rules` (default-deny catch-all, strict ID validation, schema validation on both `create` and `update`, zero cross-user access).
-- **Blueprint IR:** `firebase-blueprint.json`
-- **Local rules tests:** `firestore.test.js` (paired with `firebase.json` single-database emulator config on port `8085`).
-
----
-
-## Notifications & Background Automation
-
-- **Per-task reminders:** Scheduled via `AlarmManager` (`setExactAndAllowWhileIdle` with graceful fallback to `setAndAllowWhileIdle` when exact alarms aren't permitted).
-- **Daily refresh alarm:** Fires every night at **9:00 PM IST** (`DailyRescheduleReceiver`) to roll over missed tasks and rebuild the next day's plan.
-- **Boot recovery:** `BootReceiver` restores reminders and the daily alarm on `BOOT_COMPLETED`.
-- **Sign-out safety:** `TaskNotificationScheduler.cancelAllOnSignOut()` cancels every pending alarm on sign-out so previous users' reminders never fire on shared devices.
-
----
-
-## Permissions
-
-| Permission | Type | Why It's Used |
-| :--- | :---: | :--- |
-| `INTERNET` | Install-time | Firebase Auth, Firestore sync, and Gemini AI Logic |
-| `SCHEDULE_EXACT_ALARM` | Special | Accurate task reminder timing |
-| `RECEIVE_BOOT_COMPLETED` | Install-time | Re-register alarms after restart |
-| `POST_NOTIFICATIONS` | Runtime (API 33+) | Task reminders and daily refresh notifications |
-| `RECORD_AUDIO` | Runtime | Voice dictation in Assistant & `VoiceActionActivity` |
-
----
-
-## Project Structure
+OffHours connects to the project's **named Firestore database** configured via `R.string.firestore_database_id` in `app/src/main/res/values/firebase_applet_config.xml` (no database IDs or API keys are hardcoded in source).
 
 ```text
-app/src/main/java/com/example/
-├── MainActivity.kt                         # App Check init, edge-to-edge, deep links, auth gate, adaptive nav
-├── ai/
-│   ├── AppCheckInit.kt                     # Debug token (sync commit) & release reCAPTCHA Enterprise
-│   └── GeminiAssistantService.kt           # gemini-4-hydrogen + gemini-3.5-flash-lite structured JSON
-├── core/                                   # Pure Kotlin (zero Android / Firebase deps)
-│   ├── assistant/AssistantModels.kt        # Sealed tool calls, chat & action card models
-│   ├── model/Models.kt                     # Task, ScheduleSettings, TimeWindow, WidgetTaskFilter
-│   └── scheduling/
-│       ├── IstTime.kt                      # Fixed UTC+05:30 calendar/time engine (API 24+)
-│       ├── SchedulingEngine.kt             # Deterministic work-hour-protected scheduler
-│       └── NaturalLanguageTaskParser.kt    # Offline filler stripper, AM/PM inference, duration estimator
-├── data/cloud/
-│   ├── FirestoreClientProvider.kt          # Singleton bound to R.string.firestore_database_id
-│   ├── FirestoreErrorHandler.kt            # Structured JSON logging & friendly messages
-│   ├── FirestoreModels.kt                  # @Keep / @IgnoreExtraProperties DTOs & mappers
-│   ├── FirestoreSettingsRepository.kt      # Real-time user preferences sync
-│   ├── FirestoreTaskRepository.kt          # Real-time tasks CRUD, batch recalc, JSON backup
-│   └── GoogleAuthHelper.kt                 # Credential Manager Google Sign-In & NonCancellable sign-out
-├── notifications/
-│   ├── TaskNotificationScheduler.kt        # AlarmManager reminders & daily 9:00 PM IST refresh
-│   └── Receivers.kt                        # Reminder, daily reschedule & boot receivers
-├── widget/
-│   ├── OffHoursWidgetProvider.kt           # AppWidgetProvider (refresh, check-off, mic launch)
-│   ├── OffHoursWidgetService.kt            # RemoteViewsService for scrollable list
-│   └── WidgetCache.kt                      # SharedPreferences v2 personal task cache
-├── voice/
-│   ├── VoiceActionActivity.kt              # Translucent voice quick-add overlay
-│   └── VoiceQuickAddTileService.kt         # Quick Settings tile
-└── ui/
-    ├── theme/                              # Color.kt, Type.kt (bundled TTF), Theme.kt (Light/Dark)
-    ├── viewmodel/MainViewModel.kt          # Per-UID StateFlow management & tool execution
-    ├── components/                         # SharedComponents.kt, TaskEditorSheet.kt
-    └── screens/                            # Auth, Today, Tasks, Assistant, Settings
+/users/{userId}/tasks/{taskId}
+  ├── id: string
+  ├── title: string
+  ├── type: "PERSONAL" | "WORK"
+  ├── status: "PENDING" | "SCHEDULED" | "DONE" | "MISSED"
+  ├── priority: 1 (HIGH) | 2 (MEDIUM) | 3 (LOW)
+  ├── durationMinutes: number (5..480)
+  ├── deadlineIso: string? (YYYY-MM-DD in IST)
+  ├── preferredTime: string? (HH:mm in IST)
+  ├── scheduledStartMillis: number?
+  ├── scheduledEndMillis: number?
+  ├── lockTime: boolean
+  ├── carryOverCount: number
+  ├── notes: string?
+  └── updatedAtMillis: number
+
+/users/{userId}/settings/preferences
+  ├── workStartMinutes: number (e.g. 570 -> 09:30)
+  ├── workEndMinutes: number (e.g. 1170 -> 19:30)
+  ├── workingDays: list<int> (ISO weekday numbers)
+  ├── themeMode: "SYSTEM" | "LIGHT" | "DARK"
+  └── notificationsEnabled: boolean
 ```
 
----
-
-## Quick Start
-
-<details open>
-<summary><b>Setup Checklist</b></summary>
-
-- [x] Clone or open the project in Android Studio (`minSdk = 24`, `compileSdk = 37`, `applicationId = com.aistudio.offhours.nqvztm`).
-- [x] Verify `app/google-services.json` and `app/src/main/res/values/firebase_applet_config.xml` are provisioned for your Firebase project (with **Firestore**, **Google Sign-In**, **App Check**, and **Firebase AI Logic** enabled).
-- [x] Confirm your debug keystore SHA-1 / SHA-256 fingerprints are registered in Firebase for Google Sign-In.
-- [x] Deploy `firestore.rules` to the named Firestore database.
-- [x] Build and run on a device or emulator — no client-side `GEMINI_API_KEY` is needed because Gemini is secured via Firebase AI Logic & App Check.
+- **Zero-trust rules (`firestore.rules`):** Every read/write verifies `request.auth != null && request.auth.uid == userId`.
+- **App Check (`AppCheckInit.kt`):** Uses Debug provider in debug builds and reCAPTCHA Enterprise in release builds.
 
 </details>
 
 ---
 
-## Build & Test Commands
+## Hands-Free Entry Points
+
+| Entry Point | Target / URI | Behavior |
+| :--- | :--- | :--- |
+| **Deep Link — Today / Digest** | `offhours://today` or `offhours://summary` | Opens `TodayScreen` timeline |
+| **Deep Link — Tasks** | `offhours://tasks` | Opens master `TasksScreen` |
+| **Deep Link — Assistant** | `offhours://assistant` | Opens Gemini `AssistantScreen` |
+| **Deep Link — Settings** | `offhours://settings` | Opens `SettingsScreen` |
+| **Deep Link — Voice Overlay** | `offhours://voice` | Launches floating `VoiceActionActivity` |
+| **Launcher Shortcuts** | `voice_add`, `open_today`, `open_assistant` | Long-press app icon (`res/xml/shortcuts.xml`) |
+| **Quick Settings Tile** | `VoiceQuickAddTileService` | Swipe down shade → tap **OffHours Voice** |
+| **Android Share Sheet** | `ACTION_SEND` (`text/plain`) | Shares highlighted text into `VoiceActionActivity` |
+| **App Actions** | `CREATE_TASK`, `CREATE_THING`, `GET_THING`, `OPEN_APP_FEATURE` | Voice assistant integration (`shortcuts.xml`) |
+
+<details>
+<summary><strong>Test deep links via ADB</strong></summary>
 
 ```bash
-# Build debug APK
+adb shell am start -a android.intent.action.VIEW -d "offhours://today" com.aistudio.offhours.nqvztm
+adb shell am start -a android.intent.action.VIEW -d "offhours://voice" com.aistudio.offhours.nqvztm
+adb shell am start -a android.intent.action.SEND -t "text/plain" \
+  --es android.intent.extra.TEXT "Buy milk at 8pm" com.aistudio.offhours.nqvztm
+```
+
+</details>
+
+---
+
+## Permissions & Project Structure
+
+<details>
+<summary><strong>Declared Android permissions (least-privilege)</strong></summary>
+
+| Permission | Type | Purpose |
+| :--- | :---: | :--- |
+| `INTERNET` | Install-time | Firebase Auth, Firestore sync & Firebase AI Logic |
+| `RECEIVE_BOOT_COMPLETED` | Install-time | Restores exact reminders & `21:00 IST` digest after reboot |
+| `SCHEDULE_EXACT_ALARM` | Special | Precision task reminder & daily refresh alarms |
+| `POST_NOTIFICATIONS` | Runtime (API 33+) | Task alerts and daily evening summary notifications |
+| `RECORD_AUDIO` | Runtime | Optional hands-free voice capture inside Assistant & Overlay |
+
+</details>
+
+<details>
+<summary><strong>Repository &amp; package layout</strong></summary>
+
+```text
+OffHours/
+├── docs/assets/                        # Animated README SVG diagrams & UI showcases
+├── firebase-blueprint.json             # Firestore schema blueprint
+├── firestore.rules                     # Owner-scoped security rules
+├── firestore.test.js                   # Security rule unit tests
+└── app/src/
+    ├── main/
+    │   ├── AndroidManifest.xml         # Activities, receivers, widget, QS tile, deep links
+    │   ├── res/
+    │   │   ├── font/                   # plus_jakarta_sans.ttf, jetbrains_mono.ttf
+    │   │   ├── drawable/               # img_wave_dark.jpg, img_wave_light.jpg, widget XMLs
+    │   │   └── xml/                    # shortcuts.xml, widget_offhours_info.xml
+    │   └── java/com/example/
+    │       ├── MainActivity.kt         # Edge-to-edge host & offhours:// deep-link router
+    │       ├── ai/                     # AppCheckInit, GeminiAssistantService
+    │       ├── core/
+    │       │   ├── assistant/          # AssistantModels (tool calls & outcomes)
+    │       │   ├── model/              # Task, TaskType, TaskStatus, ScheduleSettings
+    │       │   └── scheduling/         # IstTime, SchedulingEngine, NaturalLanguageTaskParser
+    │       ├── data/cloud/             # FirestoreClientProvider, Repositories, GoogleAuthHelper
+    │       ├── notifications/          # TaskNotificationScheduler, Receivers (Reminder/Daily/Boot)
+    │       ├── ui/
+    │       │   ├── components/         # SharedComponents, TaskEditorSheet
+    │       │   ├── screens/            # Auth, Today, Tasks, Assistant, Settings
+    │       │   ├── theme/              # Color.kt, Type.kt, Theme.kt
+    │       │   └── viewmodel/          # MainViewModel
+    │       ├── voice/                  # VoiceActionActivity, VoiceQuickAddTileService
+    │       └── widget/                 # OffHoursWidgetProvider, Service, WidgetCache
+    └── test/java/com/example/
+        ├── SchedulingEngineTest.kt     # Pure-Kotlin IST slotting & carry-over tests
+        ├── NaturalLanguageTaskParserTest.kt
+        └── WidgetTaskFilterTest.kt     # Personal-only widget filtering tests
+```
+
+</details>
+
+---
+
+## Tech Stack
+
+- **Language & Build:** Kotlin `2.4.21`, AGP `9.1.1`, Gradle Kotlin DSL (`minSdk 24` / `targetSdk 37`)
+- **UI & Design:** Jetpack Compose (BOM `2026.06.01`), Material 3, Edge-to-Edge `WindowInsets`, bundled Google Fonts
+- **Backend & AI:** Firebase BOM `35.1.0` — Authentication, Cloud Firestore (named database), Firebase AI Logic (`Firebase.ai`), App Check
+- **Identity:** Jetpack `CredentialManager` `1.5.0` + `GoogleId` `1.1.1`
+- **Persistence:** Cloud Firestore as the single source of truth + lightweight `SharedPreferences` cache strictly for the `Personal tasks` home widget
+- **Testing:** JUnit 4, Kotlin Coroutines Test, Robolectric (`SchedulingEngineTest`, `NaturalLanguageTaskParserTest`, `WidgetTaskFilterTest`)
+
+---
+
+## Getting Started
+
+- [ ] Clone or open the project in Android Studio (JDK 17+).
+- [ ] Ensure your Firebase config files (`app/google-services.json` and `app/src/main/res/values/firebase_applet_config.xml`) point to your Firebase project with **Firestore**, **Authentication (Google Sign-In)**, **App Check**, and **AI Logic** enabled.
+- [ ] Register your debug keystore SHA-1 in Firebase Console so Credential Manager Google Sign-In succeeds.
+- [ ] Deploy Firestore security rules from `/firestore.rules`.
+- [ ] Build and run the unit test suite:
+
+```bash
+# Assemble debug APK
 ./gradlew :app:assembleDebug
 
-# Run all OffHours unit tests
+# Run pure-Kotlin scheduler, NLP parser & widget filter tests
 ./gradlew :app:testDebugUnitTest \
   --tests com.example.SchedulingEngineTest \
   --tests com.example.NaturalLanguageTaskParserTest \
   --tests com.example.WidgetTaskFilterTest
-
-# Run Firestore security rules tests (requires local Node.js & Firebase CLI)
-firebase emulators:exec --only firestore --project demo-no-project "node --test firestore.test.js"
 ```
 
 ---
 
 <div align="center">
-
-<sub>Built with Kotlin · Jetpack Compose · Material Design 3 · Firebase Firestore · Firebase AI Logic</sub>
-
+  <sub><strong>OffHours</strong> &middot; <code>com.aistudio.offhours.nqvztm</code> &middot; Built with calm contrast for IST days.</sub>
 </div>

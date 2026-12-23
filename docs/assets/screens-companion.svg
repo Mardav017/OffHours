@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="100%" role="img" aria-label="OffHours Companion Surfaces: TaskEditorSheet, SettingsScreen, VoiceActionActivity, and Personal tasks Widget">
+  <defs>
+    <style>
+      .sans { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      @keyframes micWave {
+        0%, 100% { r: 16; opacity: 0.45; }
+        50% { r: 22; opacity: 0.1; }
+      }
+      .mic-wave { animation: micWave 1.8s ease-in-out infinite; }
+    </style>
+    <filter id="sh" x="-8%" y="-6%" width="116%" height="114%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="500" rx="24" fill="#111216" />
+  <rect x="0.75" y="0.75" width="1198.5" height="498.5" rx="23.5" fill="none" stroke="#262932" />
+
+  <!-- CARD 1: TaskEditorSheet -->
+  <g filter="url(#sh)" transform="translate(26, 28)">
+    <rect width="276" height="416" rx="28" fill="#FFFFFF" />
+    <rect x="114" y="10" width="48" height="4" rx="2" fill="#D5D9E1" />
+    <text x="20" y="42" class="sans" font-size="16" font-weight="700" fill="#121316">New Task</text>
+    <text x="242" y="41" class="sans" font-size="14" fill="#5D626E">✕</text>
+    <!-- Dark editorial inner container -->
+    <rect x="16" y="56" width="244" height="300" rx="22" fill="#141518" />
+    <!-- Segmented tabs -->
+    <rect x="28" y="68" width="220" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.12" />
+    <rect x="31" y="71" width="72" height="24" rx="12" fill="#F6F6F7" />
+    <text x="67" y="86.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#141518">Details</text>
+    <text x="138" y="86.5" text-anchor="middle" class="sans" font-size="9.5" fill="#A6ACB8">Timing</text>
+    <text x="210" y="86.5" text-anchor="middle" class="sans" font-size="9.5" fill="#A6ACB8">Notes</text>
+    <!-- Title field -->
+    <rect x="28" y="112" width="220" height="42" rx="12" fill="none" stroke="#F6F6F7" stroke-opacity="0.55" />
+    <text x="40" y="126" class="mono" font-size="7.5" fill="#A6ACB8">Task title</text>
+    <text x="40" y="143" class="sans" font-size="11.5" font-weight="600" fill="#F6F6F7">Buy bread</text>
+    <!-- Bucket -->
+    <text x="28" y="172" class="mono" font-size="8" fill="#A6ACB8">Bucket</text>
+    <rect x="28" y="180" width="107" height="30" rx="10" fill="#F6F6F7" />
+    <text x="81" y="198.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#141518">Personal</text>
+    <rect x="141" y="180" width="107" height="30" rx="10" fill="#FFFFFF" fill-opacity="0.09" />
+    <text x="194" y="198.5" text-anchor="middle" class="sans" font-size="8.6" fill="#F6F6F7">Work · 09:30+</text>
+    <!-- Priority -->
+    <text x="28" y="230" class="mono" font-size="8" fill="#A6ACB8">Priority</text>
+    <rect x="28" y="238" width="69" height="28" rx="10" fill="#FFFFFF" fill-opacity="0.09" />
+    <circle cx="43" cy="252" r="3" fill="#EF6B60" /><text x="53" y="255" class="sans" font-size="8.5" fill="#F6F6F7">High</text>
+    <rect x="103" y="238" width="72" height="28" rx="10" fill="#F6F6F7" />
+    <circle cx="116" cy="252" r="3" fill="#E6B34C" /><text x="125" y="255" class="sans" font-size="8.5" font-weight="700" fill="#141518">Med</text>
+    <rect x="181" y="238" width="67" height="28" rx="10" fill="#FFFFFF" fill-opacity="0.09" />
+    <circle cx="195" cy="252" r="3" fill="#98A2B3" /><text x="205" y="255" class="sans" font-size="8.5" fill="#F6F6F7">Low</text>
+    <!-- Duration chips -->
+    <text x="28" y="286" class="mono" font-size="8" fill="#A6ACB8">Duration · 20m</text>
+    <g transform="translate(28, 294)" class="mono" font-size="8">
+      <rect x="0" y="0" width="38" height="26" rx="9" fill="#FFFFFF" fill-opacity="0.09" />
+      <text x="19" y="16" text-anchor="middle" fill="#F6F6F7">10m</text>
+      <rect x="44" y="0" width="38" height="26" rx="9" fill="#FFFFFF" fill-opacity="0.09" />
+      <text x="63" y="16" text-anchor="middle" fill="#F6F6F7">15m</text>
+      <rect x="88" y="0" width="40" height="26" rx="9" fill="#F6F6F7" />
+      <text x="108" y="16" text-anchor="middle" font-weight="700" fill="#141518">20m</text>
+      <rect x="134" y="0" width="38" height="26" rx="9" fill="#FFFFFF" fill-opacity="0.09" />
+      <text x="153" y="16" text-anchor="middle" fill="#F6F6F7">30m</text>
+      <rect x="178" y="0" width="38" height="26" rx="9" fill="#FFFFFF" fill-opacity="0.09" />
+      <text x="197" y="16" text-anchor="middle" fill="#F6F6F7">45m</text>
+    </g>
+    <!-- Footer -->
+    <text x="20" y="388" class="sans" font-size="9" fill="#5D626E">🔔 Notify me (5m prior)</text>
+    <rect x="174" y="369" width="86" height="32" rx="16" fill="#121316" />
+    <text x="217" y="389" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">Add Task</text>
+  </g>
+  <text x="164" y="472" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#F4F4F6">TaskEditorSheet · Segmented</text>
+
+  <!-- CARD 2: SettingsScreen (Dark) -->
+  <g filter="url(#sh)" transform="translate(322, 28)">
+    <rect width="276" height="416" rx="28" fill="#0C0D10" stroke="#262932" />
+    <text x="20" y="32" class="mono" font-size="7.8" fill="#9EA5B3">Preferences &amp; Sync</text>
+    <text x="20" y="54" class="sans" font-size="19" font-weight="700" fill="#F4F4F6">Settings</text>
+    <!-- Account card -->
+    <rect x="16" y="68" width="244" height="58" rx="16" fill="#14161B" stroke="#22252E" />
+    <circle cx="42" cy="97" r="15" fill="#F4F4F6" />
+    <text x="42" y="101.5" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#0C0D10">M</text>
+    <text x="64" y="93" class="sans" font-size="10.5" font-weight="600" fill="#F4F4F6">Google Account</text>
+    <text x="64" y="107" class="sans" font-size="8" fill="#9EA5B3">Private cloud sync</text>
+    <rect x="188" y="84" width="60" height="24" rx="12" fill="none" stroke="#2B2F3A" />
+    <text x="218" y="99.5" text-anchor="middle" class="sans" font-size="8.2" fill="#F4F4F6">Sign Out</text>
+    <!-- Work Hours -->
+    <rect x="16" y="136" width="244" height="106" rx="16" fill="#14161B" stroke="#22252E" />
+    <text x="28" y="156" class="sans" font-size="10" font-weight="600" fill="#F4F4F6">Work Hours (IST)</text>
+    <rect x="28" y="165" width="106" height="32" rx="10" fill="#0C0D10" stroke="#22252E" />
+    <text x="38" y="178" class="mono" font-size="7" fill="#9EA5B3">Start</text>
+    <text x="38" y="191" class="mono" font-size="8.8" font-weight="600" fill="#F4F4F6">9:30 AM</text>
+    <rect x="142" y="165" width="106" height="32" rx="10" fill="#0C0D10" stroke="#22252E" />
+    <text x="152" y="178" class="mono" font-size="7" fill="#9EA5B3">End</text>
+    <text x="152" y="191" class="mono" font-size="8.8" font-weight="600" fill="#F4F4F6">7:30 PM</text>
+    <!-- Day circles -->
+    <g transform="translate(28, 210)" class="mono" font-size="8" font-weight="700">
+      <circle cx="14" cy="12" r="11" fill="#F4F4F6" /><text x="14" y="15" text-anchor="middle" fill="#0C0D10">M</text>
+      <circle cx="48" cy="12" r="11" fill="#F4F4F6" /><text x="48" y="15" text-anchor="middle" fill="#0C0D10">T</text>
+      <circle cx="82" cy="12" r="11" fill="#F4F4F6" /><text x="82" y="15" text-anchor="middle" fill="#0C0D10">W</text>
+      <circle cx="116" cy="12" r="11" fill="#F4F4F6" /><text x="116" y="15" text-anchor="middle" fill="#0C0D10">T</text>
+      <circle cx="150" cy="12" r="11" fill="#F4F4F6" /><text x="150" y="15" text-anchor="middle" fill="#0C0D10">F</text>
+      <circle cx="184" cy="12" r="11" fill="#1D2027" /><text x="184" y="15" text-anchor="middle" fill="#6B717E">S</text>
+      <circle cx="212" cy="12" r="11" fill="#1D2027" /><text x="212" y="15" text-anchor="middle" fill="#6B717E">S</text>
+    </g>
+    <!-- Appearance toggle -->
+    <rect x="16" y="252" width="244" height="62" rx="16" fill="#14161B" stroke="#22252E" />
+    <text x="28" y="272" class="sans" font-size="10" font-weight="600" fill="#F4F4F6">Appearance</text>
+    <rect x="28" y="280" width="220" height="24" rx="12" fill="#1D2027" />
+    <text x="64" y="295.5" text-anchor="middle" class="sans" font-size="8.2" fill="#9EA5B3">System</text>
+    <text x="138" y="295.5" text-anchor="middle" class="sans" font-size="8.2" fill="#9EA5B3">Light</text>
+    <rect x="176" y="282" width="70" height="20" rx="10" fill="#F4F4F6" />
+    <text x="211" y="295.5" text-anchor="middle" class="sans" font-size="8.2" font-weight="700" fill="#0C0D10">Dark</text>
+    <!-- Backup & Widget -->
+    <rect x="16" y="324" width="244" height="76" rx="16" fill="#14161B" stroke="#22252E" />
+    <text x="28" y="344" class="sans" font-size="10" font-weight="600" fill="#F4F4F6">Backup &amp; Widget</text>
+    <rect x="28" y="354" width="106" height="30" rx="15" fill="none" stroke="#2B2F3A" />
+    <text x="81" y="372.5" text-anchor="middle" class="sans" font-size="8.5" fill="#F4F4F6">↓ Export JSON</text>
+    <rect x="142" y="354" width="106" height="30" rx="15" fill="none" stroke="#2B2F3A" />
+    <text x="195" y="372.5" text-anchor="middle" class="sans" font-size="8.5" fill="#F4F4F6">↑ Import JSON</text>
+  </g>
+  <text x="460" y="472" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#F4F4F6">SettingsScreen · Dark</text>
+
+  <!-- CARD 3: VoiceActionActivity Overlay -->
+  <g filter="url(#sh)" transform="translate(618, 28)">
+    <rect width="276" height="416" rx="28" fill="#1B1D23" />
+    <text x="138" y="46" text-anchor="middle" class="mono" font-size="8.5" fill="#6B717E">HOME SCREEN OVERLAY</text>
+    <!-- Dimmed modal sheet -->
+    <rect x="16" y="138" width="244" height="260" rx="24" fill="#14161B" stroke="#2B2F3A" stroke-width="1.2" />
+    <text x="32" y="168" class="sans" font-size="14.5" font-weight="700" fill="#F4F4F6">Voice Quick Add</text>
+    <text x="234" y="167" class="sans" font-size="13" fill="#9EA5B3">✕</text>
+    <!-- Animated mic button -->
+    <circle cx="50" cy="202" r="16" fill="#EF6B60" class="mic-wave" />
+    <circle cx="50" cy="202" r="16" fill="#F4F4F6" />
+    <text x="50" y="206.5" text-anchor="middle" class="sans" font-size="13" fill="#121316">🎤</text>
+    <rect x="74" y="184" width="170" height="36" rx="12" fill="#0C0D10" stroke="#2B2F3A" />
+    <text x="84" y="205.5" class="sans" font-size="8.6" fill="#F4F4F6">Handle bank paperwork…</text>
+    <!-- Duration Prompt card -->
+    <rect x="30" y="232" width="216" height="106" rx="14" fill="#0C0D10" stroke="#22252E" />
+    <text x="42" y="250" class="mono" font-size="7.5" fill="#9EA5B3">Is this the task?</text>
+    <text x="42" y="268" class="sans" font-size="12" font-weight="700" fill="#F4F4F6">Handle bank paperwork</text>
+    <text x="42" y="282" class="sans" font-size="7.8" fill="#9EA5B3">Personal · How long will this take?</text>
+    <g transform="translate(42, 294)" class="mono" font-size="7.8">
+      <rect x="0" y="0" width="34" height="24" rx="12" fill="#1D2027" /><text x="17" y="15" text-anchor="middle" fill="#F4F4F6">15m</text>
+      <rect x="39" y="0" width="34" height="24" rx="12" fill="#F4F4F6" /><text x="56" y="15" text-anchor="middle" font-weight="700" fill="#0C0D10">30m</text>
+      <rect x="78" y="0" width="34" height="24" rx="12" fill="#1D2027" /><text x="95" y="15" text-anchor="middle" fill="#F4F4F6">45m</text>
+      <rect x="117" y="0" width="34" height="24" rx="12" fill="#1D2027" /><text x="134" y="15" text-anchor="middle" fill="#F4F4F6">60m</text>
+      <rect x="156" y="0" width="34" height="24" rx="12" fill="#1D2027" /><text x="173" y="15" text-anchor="middle" fill="#F4F4F6">90m</text>
+    </g>
+    <rect x="30" y="352" width="102" height="30" rx="15" fill="none" stroke="#2B2F3A" />
+    <text x="81" y="370.5" text-anchor="middle" class="sans" font-size="9" fill="#F4F4F6">Cancel</text>
+    <rect x="144" y="352" width="102" height="30" rx="15" fill="#F4F4F6" />
+    <text x="195" y="370.5" text-anchor="middle" class="sans" font-size="9" font-weight="700" fill="#0C0D10">Add</text>
+  </g>
+  <text x="756" y="472" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#F4F4F6">VoiceActionActivity · Smart Chips</text>
+
+  <!-- CARD 4: Home Screen Widget -->
+  <g filter="url(#sh)" transform="translate(914, 28)">
+    <rect width="260" height="416" rx="28" fill="#1A1D24" />
+    <!-- Subtle launcher grid dots -->
+    <g fill="#FFFFFF" fill-opacity="0.06">
+      <rect x="26" y="30" width="38" height="38" rx="10" />
+      <rect x="82" y="30" width="38" height="38" rx="10" />
+      <rect x="138" y="30" width="38" height="38" rx="10" />
+      <rect x="194" y="30" width="38" height="38" rx="10" />
+    </g>
+    <!-- Actual OffHours Widget -->
+    <g transform="translate(18, 96)">
+      <rect width="224" height="232" rx="22" fill="#141518" stroke="#2A2D36" stroke-width="1.2" />
+      <text x="16" y="28" class="sans" font-size="13" font-weight="700" fill="#F4F4F6">Personal tasks</text>
+      <text x="172" y="28" class="sans" font-size="12" fill="#D0D4DC">↻</text>
+      <text x="196" y="28" class="sans" font-size="12" fill="#F4F4F6">🎤</text>
+      <line x1="14" y1="40" x2="210" y2="40" stroke="#23262E" />
+      <!-- Row 1 -->
+      <circle cx="24" cy="64" r="8" fill="none" stroke="#A6ACB8" stroke-width="1.5" />
+      <text x="42" y="61" class="sans" font-size="11.5" font-weight="600" fill="#F4F4F6">Visit my friend</text>
+      <text x="42" y="75" class="mono" font-size="8" fill="#9EA5B3">Today · 7:30 PM · 1h</text>
+      <line x1="14" y1="88" x2="210" y2="88" stroke="#23262E" />
+      <!-- Row 2 -->
+      <circle cx="24" cy="112" r="8" fill="none" stroke="#A6ACB8" stroke-width="1.5" />
+      <text x="42" y="109" class="sans" font-size="11.5" font-weight="600" fill="#F4F4F6">Buy bread</text>
+      <text x="42" y="123" class="mono" font-size="8" fill="#9EA5B3">Today · 8:40 PM · 20m</text>
+      <line x1="14" y1="136" x2="210" y2="136" stroke="#23262E" />
+      <!-- Row 3 -->
+      <circle cx="24" cy="160" r="8" fill="none" stroke="#A6ACB8" stroke-width="1.5" />
+      <text x="42" y="157" class="sans" font-size="11.5" font-weight="600" fill="#F4F4F6">Read book</text>
+      <text x="42" y="171" class="mono" font-size="8" fill="#9EA5B3">Unscheduled · 45m</text>
+      <line x1="14" y1="184" x2="210" y2="184" stroke="#23262E" />
+      <!-- Row 4 -->
+      <circle cx="24" cy="206" r="8" fill="#57C28D" />
+      <text x="24" y="209.5" text-anchor="middle" class="sans" font-size="9" fill="#0C0D10">✓</text>
+      <text x="42" y="204" class="sans" font-size="10.5" fill="#7D8494" text-decoration="line-through">Optimistic check-off</text>
+      <text x="42" y="216" class="mono" font-size="7.5" fill="#57C28D">Syncs to Firestore →</text>
+    </g>
+    <!-- Annotations -->
+    <text x="130" y="356" text-anchor="middle" class="mono" font-size="7.8" fill="#9EA5B3">Excludes WORK tasks</text>
+    <text x="130" y="370" text-anchor="middle" class="mono" font-size="7.8" fill="#9EA5B3">Clears cache on sign-out</text>
+  </g>
+  <text x="1044" y="472" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#F4F4F6">Home Widget · Personal Only</text>
+</svg>

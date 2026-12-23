@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" role="img" aria-label="OffHours Editorial Monochrome Light and Dark Theme Tokens and Typography">
+  <defs>
+    <linearGradient id="tpOuter" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F7F7F8"/>
+      <stop offset="50%" stop-color="#F0F1F4"/>
+      <stop offset="50%" stop-color="#0C0D10"/>
+      <stop offset="100%" stop-color="#111318"/>
+    </linearGradient>
+    <linearGradient id="lightWave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7E9EE"/>
+    </linearGradient>
+    <linearGradient id="darkWave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D2027"/>
+      <stop offset="100%" stop-color="#121419"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .tp-sans { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    .tp-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .wave-drift { animation: drift 9s ease-in-out infinite; }
+    .badge-pulse { animation: bPulse 2.8s ease-in-out infinite; }
+    @keyframes drift { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(10px); } }
+    @keyframes bPulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+  </style>
+
+  <!-- Split canvas with outer border -->
+  <rect x="0" y="0" width="1200" height="400" rx="22" fill="url(#tpOuter)" stroke="#2A2E39" stroke-width="1.5"/>
+
+  <!-- Subtle flowing decorative waves -->
+  <g class="wave-drift" opacity="0.55">
+    <path d="M 0 118 Q 180 72 340 108 T 598 84" fill="none" stroke="#D5D9E1" stroke-width="1.4"/>
+    <path d="M 0 134 Q 200 96 360 128 T 598 106" fill="none" stroke="#DFE2E8" stroke-width="1"/>
+  </g>
+  <g class="wave-drift" opacity="0.45">
+    <path d="M 602 118 Q 780 72 940 108 T 1200 84" fill="none" stroke="#282D38" stroke-width="1.4"/>
+    <path d="M 602 134 Q 800 96 960 128 T 1200 106" fill="none" stroke="#222631" stroke-width="1"/>
+  </g>
+
+  <!-- Center divider -->
+  <line x1="600" y1="0" x2="600" y2="400" stroke="#7A8292" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- ================= LEFT: LIGHT THEME ================= -->
+  <g transform="translate(36, 30)">
+    <rect x="0" y="0" width="122" height="26" rx="13" fill="#121316"/>
+    <circle cx="16" cy="13" r="4.5" fill="#F7F7F8"/>
+    <text x="27" y="17" class="tp-mono" font-size="10.5" fill="#F7F7F8" font-weight="600">LIGHT MODE</text>
+
+    <text x="0" y="60" class="tp-sans" font-size="25" font-weight="800" fill="#121316">Editorial Light</text>
+    <text x="0" y="80" class="tp-sans" font-size="12" fill="#5D6472">Crisp alabaster canvas, high-contrast ink &amp; calm status hues</text>
+
+    <!-- Surface Swatch Row -->
+    <g transform="translate(0, 102)">
+      <!-- Swatch 1 -->
+      <rect x="0" y="0" width="98" height="72" rx="12" fill="#F7F7F8" stroke="#D5D9E1"/>
+      <text x="10" y="46" class="tp-sans" font-size="10" font-weight="700" fill="#121316">Background</text>
+      <text x="10" y="61" class="tp-mono" font-size="9.5" fill="#5D6472">#F7F7F8</text>
+      <!-- Swatch 2 -->
+      <rect x="108" y="0" width="98" height="72" rx="12" fill="#FFFFFF" stroke="#D5D9E1"/>
+      <text x="118" y="46" class="tp-sans" font-size="10" font-weight="700" fill="#121316">Surface</text>
+      <text x="118" y="61" class="tp-mono" font-size="9.5" fill="#5D6472">#FFFFFF</text>
+      <!-- Swatch 3 -->
+      <rect x="216" y="0" width="98" height="72" rx="12" fill="#EEEEF1" stroke="#D5D9E1"/>
+      <text x="226" y="46" class="tp-sans" font-size="10" font-weight="700" fill="#121316">Variant</text>
+      <text x="226" y="61" class="tp-mono" font-size="9.5" fill="#5D6472">#EEEEF1</text>
+      <!-- Swatch 4 -->
+      <rect x="324" y="0" width="98" height="72" rx="12" fill="#ECEEF2" stroke="#D5D9E1"/>
+      <text x="334" y="46" class="tp-sans" font-size="10" font-weight="700" fill="#121316">Work Block</text>
+      <text x="334" y="61" class="tp-mono" font-size="9.5" fill="#5D6472">#ECEEF2</text>
+      <!-- Swatch 5 -->
+      <rect x="432" y="0" width="98" height="72" rx="12" fill="#121316"/>
+      <text x="442" y="46" class="tp-sans" font-size="10" font-weight="700" fill="#F7F7F8">Primary</text>
+      <text x="442" y="61" class="tp-mono" font-size="9.5" fill="#A0A8B8">#121316</text>
+    </g>
+
+    <!-- Semantic Swatch Row -->
+    <g transform="translate(0, 190)">
+      <rect x="0" y="0" width="124" height="36" rx="18" fill="#FFFFFF" stroke="#E4E7EC"/>
+      <circle cx="18" cy="18" r="7" fill="#C9443A"/>
+      <text x="32" y="16" class="tp-sans" font-size="9.5" font-weight="700" fill="#121316">High Priority</text>
+      <text x="32" y="28" class="tp-mono" font-size="8.8" fill="#5D6472">#C9443A</text>
+
+      <rect x="134" y="0" width="124" height="36" rx="18" fill="#FFFFFF" stroke="#E4E7EC"/>
+      <circle cx="152" cy="18" r="7" fill="#B87D14"/>
+      <text x="166" y="16" class="tp-sans" font-size="9.5" font-weight="700" fill="#121316">Medium</text>
+      <text x="166" y="28" class="tp-mono" font-size="8.8" fill="#5D6472">#B87D14</text>
+
+      <rect x="268" y="0" width="124" height="36" rx="18" fill="#FFFFFF" stroke="#E4E7EC"/>
+      <circle cx="286" cy="18" r="7" fill="#247A53"/>
+      <text x="300" y="16" class="tp-sans" font-size="9.5" font-weight="700" fill="#121316">Done Green</text>
+      <text x="300" y="28" class="tp-mono" font-size="8.8" fill="#5D6472">#247A53</text>
+
+      <rect x="402" y="0" width="128" height="36" rx="18" fill="#FFFFFF" stroke="#E4E7EC"/>
+      <circle cx="420" cy="18" r="7" fill="#A16207"/>
+      <text x="434" y="16" class="tp-sans" font-size="9.5" font-weight="700" fill="#121316">Carried Warn</text>
+      <text x="434" y="28" class="tp-mono" font-size="8.8" fill="#5D6472">#A16207</text>
+    </g>
+
+    <!-- Light Typography Specimen -->
+    <rect x="0" y="246" width="530" height="96" rx="16" fill="url(#lightWave)" stroke="#D5D9E1"/>
+    <text x="18" y="268" class="tp-mono" font-size="9.5" fill="#5D6472">DISPLAY &#183; PLUS JAKARTA SANS (BUNDLED TTF)</text>
+    <text x="18" y="298" class="tp-sans" font-size="22" font-weight="800" fill="#121316">Today &#8212; 3 off-hours tasks left</text>
+    <text x="18" y="324" class="tp-mono" font-size="11.5" fill="#247A53">19:30 &#8211; 20:30 IST   &#183;   +10m buffer   &#183;   LOW #667085</text>
+  </g>
+
+  <!-- ================= RIGHT: DARK THEME ================= -->
+  <g transform="translate(634, 30)">
+    <rect x="0" y="0" width="122" height="26" rx="13" fill="#F4F4F6" class="badge-pulse"/>
+    <circle cx="16" cy="13" r="4.5" fill="#0C0D10"/>
+    <text x="27" y="17" class="tp-mono" font-size="10.5" fill="#0C0D10" font-weight="600">DARK MODE</text>
+
+    <text x="0" y="60" class="tp-sans" font-size="25" font-weight="800" fill="#F4F4F6">Obsidian Dark</text>
+    <text x="0" y="80" class="tp-sans" font-size="12" fill="#98A2B3">Deep charcoal surfaces, alabaster focal cards &amp; luminous accents</text>
+
+    <!-- Surface Swatch Row -->
+    <g transform="translate(0, 102)">
+      <rect x="0" y="0" width="98" height="72" rx="12" fill="#0C0D10" stroke="#282D38"/>
+      <text x="10" y="46" class="tp-sans" font-size="10" font-weight="700" fill="#F4F4F6">Background</text>
+      <text x="10" y="61" class="tp-mono" font-size="9.5" fill="#98A2B3">#0C0D10</text>
+
+      <rect x="108" y="0" width="98" height="72" rx="12" fill="#14161B" stroke="#282D38"/>
+      <text x="118" y="46" class="tp-sans" font-size="10" font-weight="700" fill="#F4F4F6">Surface</text>
+      <text x="118" y="61" class="tp-mono" font-size="9.5" fill="#98A2B3">#14161B</text>
+
+      <rect x="216" y="0" width="98" height="72" rx="12" fill="#1D2027" stroke="#2E3442"/>
+      <text x="226" y="46" class="tp-sans" font-size="10" font-weight="700" fill="#F4F4F6">Variant</text>
+      <text x="226" y="61" class="tp-mono" font-size="9.5" fill="#98A2B3">#1D2027</text>
+
+      <rect x="324" y="0" width="98" height="72" rx="12" fill="#161920" stroke="#282D38"/>
+      <text x="334" y="46" class="tp-sans" font-size="10" font-weight="700" fill="#F4F4F6">Work Block</text>
+      <text x="334" y="61" class="tp-mono" font-size="9.5" fill="#98A2B3">#161920</text>
+
+      <rect x="432" y="0" width="98" height="72" rx="12" fill="#F3F3F1"/>
+      <text x="442" y="46" class="tp-sans" font-size="10" font-weight="700" fill="#121316">Inverse Card</text>
+      <text x="442" y="61" class="tp-mono" font-size="9.5" fill="#475467">#F3F3F1</text>
+    </g>
+
+    <!-- Semantic Swatch Row -->
+    <g transform="translate(0, 190)">
+      <rect x="0" y="0" width="124" height="36" rx="18" fill="#161920" stroke="#282D38"/>
+      <circle cx="18" cy="18" r="7" fill="#EF6B60"/>
+      <text x="32" y="16" class="tp-sans" font-size="9.5" font-weight="700" fill="#F4F4F6">High Priority</text>
+      <text x="32" y="28" class="tp-mono" font-size="8.8" fill="#98A2B3">#EF6B60</text>
+
+      <rect x="134" y="0" width="124" height="36" rx="18" fill="#161920" stroke="#282D38"/>
+      <circle cx="152" cy="18" r="7" fill="#E6B34C"/>
+      <text x="166" y="16" class="tp-sans" font-size="9.5" font-weight="700" fill="#F4F4F6">Medium</text>
+      <text x="166" y="28" class="tp-mono" font-size="8.8" fill="#98A2B3">#E6B34C</text>
+
+      <rect x="268" y="0" width="124" height="36" rx="18" fill="#161920" stroke="#282D38"/>
+      <circle cx="286" cy="18" r="7" fill="#57C28D"/>
+      <text x="300" y="16" class="tp-sans" font-size="9.5" font-weight="700" fill="#F4F4F6">Done Green</text>
+      <text x="300" y="28" class="tp-mono" font-size="8.8" fill="#98A2B3">#57C28D</text>
+
+      <rect x="402" y="0" width="128" height="36" rx="18" fill="#161920" stroke="#282D38"/>
+      <circle cx="420" cy="18" r="7" fill="#FBBF24"/>
+      <text x="434" y="16" class="tp-sans" font-size="9.5" font-weight="700" fill="#F4F4F6">Carried Warn</text>
+      <text x="434" y="28" class="tp-mono" font-size="8.8" fill="#98A2B3">#FBBF24</text>
+    </g>
+
+    <!-- Dark Typography Specimen -->
+    <rect x="0" y="246" width="530" height="96" rx="16" fill="url(#darkWave)" stroke="#282D38"/>
+    <text x="18" y="268" class="tp-mono" font-size="9.5" fill="#98A2B3">TIMESTAMPS &#183; JETBRAINS MONO (BUNDLED TTF)</text>
+    <text x="18" y="298" class="tp-sans" font-size="22" font-weight="800" fill="#F4F4F6">Hero Surface &#183; #1B1E24</text>
+    <text x="18" y="324" class="tp-mono" font-size="11.5" fill="#57C28D">09:30 &#8211; 19:30 WORK   &#183;   border #282D38   &#183;   LOW #98A2B3</text>
+  </g>
+</svg>
